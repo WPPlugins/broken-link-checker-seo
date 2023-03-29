@@ -1,0 +1,82 @@
+=== Broken Link Checker by AIOSEO – Easily Fix/Monitor Internal and External links ===
+Contributors: aioseo, smub, benjaminprojas
+Tags: broken links, internal link, external link, links, test links, check links, bad links, seo
+Tested up to: 6.1.1
+Requires at least: 5.0
+Requires PHP: 5.6
+Stable tag: 1.0.0
+License: GPLv3 or later
+License URI: https://www.gnu.org/licenses/gpl-3.0.txt
+
+Broken Link Checker by AIOSEO is an essential tool for ensuring that all internal and external links on your website are functioning correctly. Quickly check your site for broken links and easily fix them to improve SEO.
+
+== Description ==
+
+=== Broken Link Checker by AIOSEO - Easily Fix/Monitor Internal and External links ===
+
+The Broken Link Checker by AIOSEO for WordPress is a must-have tool for website owners and managers. Its granular control and detailed reporting features ensure that your website's links are healthy and functioning correctly, providing your visitors with a seamless browsing experience. With this plugin, you can detect and fix broken links quickly and easily, ensuring that your website is always up-to-date and running smoothly.
+
+=== Link Monitoring ===
+
+The Broken Link Checker plugin monitors all internal and external links on your WordPress website, ensuring that they are functioning correctly. It crawls your website periodically and checks each link to ensure that it is not broken. The plugin will also show whether or not a link worked properly (200 status) or worked with redirects (301/302 status) or was broken (404 status).
+
+=== Granular Control ===
+
+The plugin provides granular control over which post types and statuses it will monitor. You can choose which post types, such as pages, posts, or custom post types, the plugin will monitor. You can also choose which post statuses, such as published, draft, or pending review, the plugin will monitor to look for broken links.
+
+=== URL Exclusions ===
+
+You can exclude certain URLs from being checked by the plugin. For example, if you have a third-party tracking link that redirects to another website, you can exclude it from being checked.
+
+=== Features ===
+
+* Monitors all internal and external links on your WordPress website.
+* Detects valid links, broken links and redirects.
+* Provides granular control over which post types and statuses the plugin will monitor.
+* Allows you to exclude certain URLs from being checked.
+* Schedules checks to run automatically at regular intervals.
+* Excludes links that are broken from search engine crawling.
+* Allows inline editing of links to reduce time spent updating each post.
+
+=== Credits ===
+
+This plugin is created by <a href="https://benjaminrojas.net/" rel="friend" title="Benjamin Rojas">Benjamin Rojas</a> and <a href="https://syedbalkhi.com/" rel="friend" title="Syed Balkhi">Syed Balkhi</a>.
+
+=== Branding Guideline ===
+
+AIOSEO&reg; is a registered trademark of Semper Plugins LLC. When writing about the WordPress SEO plugin by AIOSEO, please use the following format.
+
+* AIOSEO (correct)
+* All in One SEO (correct)
+* AIO SEO (incorrect)
+* All in 1 SEO (incorrect)
+* AISEO (incorrect)
+
+=== What's Next ===
+
+If you like our WordPress SEO plugin, then consider checking out our other projects:
+
+* <a href="https://aioseo.com/" rel="friend" title="AIOSEO">AIOSEO</a> - The Best WordPress SEO plugin & toolkit to improve your SEO rankings in search results.
+* <a href="https://optinmonster.com/" rel="friend" title="OptinMonster">OptinMonster</a> - Get More Email Subscribers with the most popular conversion optimization plugin for WordPress.
+* <a href="https://wpforms.com/" rel="friend" title="WPForms">WPForms</a> - #1 drag & drop online form builder for WordPress.
+* <a href="https://www.monsterinsights.com/" rel="friend" title="MonsterInsights">MonsterInsights</a> - See the stats that matter and grow your business with confidence. The best Google Analytics plugin for WordPress.
+* <a href="https://www.seedprod.com/" rel="friend" title="SeedProd">SeedProd</a> - Create beautiful landing pages with our powerful drag & drop landing page builder.
+* <a href="https://wpmailsmtp.com">WP Mail SMTP</a> - Improve email deliverability for your contact form with the most popular SMTP plugin for WordPress.
+* <a href="https://rafflepress.com/">RafflePress</a> - Best WordPress giveaway and contest plugin to grow traffic and social followers.
+* <a href="https://www.smashballoon.com">Smash Balloon</a> - #1 social feeds plugin for WordPress – display social media content in WordPress without code.
+* <a href="https://www.pushengage.com/">Push Engage</a> - Connect with visitors after they leave your website with the leading web push notification plugin.
+* <a href="https://trustpulse.com/">TrustPulse</a> - Add real-time social proof notifications to boost your store conversions by up to 15%.
+* <a href="https://searchwp.com/">SearchWP</a> – The most advanced custom WordPress search plugin to improve WordPress search quality.
+* <a href="https://affiliatewp.com/">AffiliateWP</a> – #1 affiliate management plugin for WordPress. Add a referral program to your online store.
+* <a href="https://wpsimplepay.com/">WP Simple Pay</a> – #1 Stripe payments plugin for WordPress. Start accepting one-time or recurring payments without a shopping cart.
+* <a href="https://easydigitaldownloads.com/">Easy Digital Downloads</a> – The best WordPress eCommerce plugin to sell digital products (eBooks, software, music, and more).
+* <a href="https://sugarcalendar.com/">Sugar Calendar</a> – A simple event calendar plugin for WordPress that's both easy and powerful.
+
+Visit <a href="http://www.wpbeginner.com/" rel="friend" title="WPBeginner">WPBeginner</a> to learn from our <a href="http://www.wpbeginner.com/category/wp-tutorials/" rel="friend" title="WordPress Tutorials">WordPress Tutorials</a> and find out about other <a href="http://www.wpbeginner.com/category/plugins/" rel="friend" title="Best WordPress Plugins">best WordPress plugins</a>.
+
+
+== Changelog ==
+
+**New in Version 1.0.0**
+
+* NEW: Initial release.
