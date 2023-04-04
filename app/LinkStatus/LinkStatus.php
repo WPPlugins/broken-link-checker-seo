@@ -136,7 +136,7 @@ class LinkStatus {
 			return;
 		}
 
-		aioseoBrokenLinkChecker()->internalOptions->internal->license->scanId         = $responseBody->scanId;
+		aioseoBrokenLinkChecker()->internalOptions->internal->scanId                  = $responseBody->scanId;
 		aioseoBrokenLinkChecker()->internalOptions->internal->license->quotaRemaining = $responseBody->quotaRemaining;
 		if ( aioseoBrokenLinkChecker()->internalOptions->internal->license->quota !== $responseBody->quota ) {
 			// If the quota changed, reactivate the license to pull in the latest date from the marketing site.

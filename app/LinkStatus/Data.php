@@ -54,6 +54,7 @@ class Data {
 			->select( 'als.id, als.url' )
 			->join( 'aioseo_blc_links al', 'al.blc_link_status_id = als.id' )
 			->join( 'posts as p', 'p.ID = al.post_id' )
+			->where( 'als.dismissed', 0 )
 			->whereRaw( "(
 				als.last_scan_date IS NULL
 				OR als.last_scan_date < '$time'

@@ -59,23 +59,23 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/components/common/license/Index.vue:207
 	__( 'An unknown error occurred, please try again later.', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:265
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:268
 	__( 'Anchor', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:154
 	__( 'And More...', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:277
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:301
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:325
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:349
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:280
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:304
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:328
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:352
 	// Translators: 1 -An action verb ("delete", "dismiss", "recheck", etc.).
 	__( 'Are you sure you want to %1$s these URLs?', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:272
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:296
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:320
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:344
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:275
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:299
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:323
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:347
 	// Translators: 1 -An action verb ("delete", "dismiss", "recheck", etc.).
 	__( 'Are you sure you want to %1$s this URL?', 'aioseo-broken-link-checker' ),
 
@@ -93,7 +93,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/links/views/BrokenLinks/EditUrl.vue:51
 	__( 'Cancel', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:256
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:259
 	__( 'Check', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/pages/links/views/Settings.vue:191
@@ -134,7 +134,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/about/views/AboutUs.vue:184
 	__( 'Deactivated', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:262
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:265
 	__( 'Delete', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/components/common/core/Header.vue:110
@@ -146,14 +146,14 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/components/common/license/Index.vue:113
 	__( 'Disconnect', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:297
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:302
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:307
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:312
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:300
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:305
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:310
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:315
 	__( 'dismiss', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:258
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:412
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:261
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:415
 	__( 'Dismiss', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/pages/about/views/AboutUs.vue:338
@@ -168,10 +168,10 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/links/views/Settings.vue:168
 	__( 'Don\'t update the modified date for a page/post when a link is updated.', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:260
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:263
 	__( 'Edit Post', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:254
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:257
 	__( 'Edit URL', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/plugins/constants.js:15
@@ -278,10 +278,10 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/plugins/constants.js:7
 	__( 'No', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:291
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:315
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:339
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:363
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:294
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:318
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:342
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:366
 	__( 'No, I changed my mind', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/pages/about/views/AboutUs.vue:185
@@ -317,7 +317,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/links/views/BrokenLinks/InfoModal.vue:167
 	__( 'Post Title', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:386
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:389
 	__( 'Post Title / Anchor', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/pages/links/views/Settings.vue:169
@@ -329,14 +329,14 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/plugins/constants.js:16
 	__( 'Preview', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:273
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:278
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:283
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:288
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:276
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:281
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:286
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:291
 	__( 'recheck', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:257
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:408
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:260
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:411
 	__( 'Recheck', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/pages/links/views/BrokenLinks/InfoModal.vue:173
@@ -364,7 +364,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/components/common/core/main/Tabs.vue:185
 	__( 'Save Changes', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:266
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:269
 	__( 'Scanning for links...', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/pages/links/views/BrokenLinks/InfoModal.vue:178
@@ -394,7 +394,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/mixins/Wizard.js:7
 	__( 'Skip this Step', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:391
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:394
 	__( 'Status', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/pages/links/views/BrokenLinks/InfoModal.vue:166
@@ -445,13 +445,13 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/components/common/license/Index.vue:192
 	__( 'There was an error connecting to the licensing API. Please try again later.', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:290
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:314
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:338
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:362
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:293
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:317
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:341
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:365
 	__( 'This action cannot be undone.', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:263
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:266
 	__( 'This is your remaining quota, which is reset every month.', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/components/common/license/Index.vue:190
@@ -472,14 +472,14 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/links/views/BrokenLinks/LinkStatus.vue:75
 	__( 'This link still needs to be checked.', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:264
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:267
 	__( 'Title', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/mixins/LicenseUpgrade.js:7
 	__( 'To unlock a higher quota, consider', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/components/common/license/Index.vue:230
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:373
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:376
 	// Translators: 1 - "upgrading to Pro".
 	__( 'To unlock a higher quota, consider %1$s.', 'aioseo-broken-link-checker' ),
 
@@ -492,28 +492,28 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/about/views/AboutUs.vue:304
 	__( 'Turn your website visitors into brand ambassadors! Easily grow your email list, website traffic, and social media followers with the most powerful giveaways & contests plugin for WordPress.', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:321
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:326
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:331
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:336
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:324
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:329
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:334
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:339
 	__( 'undismiss', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:259
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:414
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:262
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:417
 	__( 'Undismiss', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/pages/links/views/Settings.vue:186
 	// Translators: 1 - The plugin name ("Broken Link Checker").
 	__( 'Uninstall %1$s', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:345
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:350
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:355
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:360
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:348
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:353
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:358
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:363
 	__( 'unlink', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:255
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:407
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:258
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:410
 	__( 'Unlink', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/pages/links/views/BrokenLinks/EditUrl.vue:50
@@ -533,10 +533,10 @@ $generated_i18n_strings = [
 
 	// Reference: /src/vue/pages/links/views/BrokenLinks/EditUrl.vue:53
 	// Reference: /src/vue/pages/links/views/BrokenLinks/InfoModal.vue:168
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:381
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:384
 	__( 'URL', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:261
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:264
 	__( 'View Post', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/standalone/setup-wizard/router/paths.js:19
@@ -556,17 +556,17 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/plugins/constants.js:8
 	__( 'Yes', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:287
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:311
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:335
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:359
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:290
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:314
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:338
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:362
 	// Translators: 1 -An action verb ("delete", "dismiss", "recheck", etc.).
 	__( 'Yes, I want to %1$s these URLs', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:282
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:306
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:330
-	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:354
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:285
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:309
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:333
+	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:357
 	// Translators: 1 -An action verb ("delete", "dismiss", "recheck", etc.).
 	__( 'Yes, I want to %1$s this URL', 'aioseo-broken-link-checker' ),
 

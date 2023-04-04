@@ -1,10 +1,10 @@
 === Broken Link Checker by AIOSEO – Easily Fix/Monitor Internal and External links ===
 Contributors: aioseo, smub, benjaminprojas
 Tags: broken links, internal link, external link, links, test links, check links, bad links, seo
-Tested up to: 6.1.1
+Tested up to: 6.2
 Requires at least: 5.0
 Requires PHP: 5.6
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.txt
 
@@ -77,6 +77,18 @@ Visit <a href="http://www.wpbeginner.com/" rel="friend" title="WPBeginner">WPBeg
 
 == Changelog ==
 
+**New in Version 1.0.1**
+
+* Fixed: Link status scan ID sometimes not stored correctly.
+* Fixed: Dismissed links are no longer periodically rechecked.
+* Fixed: CSS issue when user has a high quota.
+
 **New in Version 1.0.0**
 
 * NEW: Initial release.
+
+== Upgrade Notice ==
+
+= 1.0.1 =
+
+This update adds major improvements and bug fixes.

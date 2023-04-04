@@ -441,7 +441,7 @@ $manifestJson = '{
       "src/vue/pages/links/views/Main.vue",
       "src/vue/pages/links/views/Settings.vue"
     ],
-    "file": "links-0e584afe.js",
+    "file": "links-9f114bcc.js",
     "imports": [
       "_index.af0f2388.js"
     ],
@@ -449,14 +449,14 @@ $manifestJson = '{
     "src": "src/vue/pages/links/main.js"
   },
   "src/vue/pages/links/views/BrokenLinks.css": {
-    "file": "css/BrokenLinks.94284f64.css",
+    "file": "css/BrokenLinks.0c8a4702.css",
     "src": "src/vue/pages/links/views/BrokenLinks.css"
   },
   "src/vue/pages/links/views/BrokenLinks.vue": {
     "css": [
-      "css/BrokenLinks.94284f64.css"
+      "css/BrokenLinks.0c8a4702.css"
     ],
-    "file": "js/BrokenLinks.f3396b4b.js",
+    "file": "js/BrokenLinks.1bba0e51.js",
     "imports": [
       "_index.af0f2388.js",
       "_Index.7fc096be.js",
@@ -481,7 +481,7 @@ $manifestJson = '{
     "css": [
       "css/main.e855807a.css"
     ],
-    "file": "js/Main.77c34911.js",
+    "file": "js/Main.69e939c4.js",
     "imports": [
       "src/vue/pages/links/views/BrokenLinks.vue",
       "_Index.cdcd5e67.js",
