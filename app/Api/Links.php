@@ -265,7 +265,7 @@ class Links {
 		$newPhraseHtml = preg_replace( "/<a.*?>(${anchor})<\/a>/", '$1', $link->phrase_html );
 
 		// Then, replace the phrase in the post content.
-		$postContent   = preg_replace( '/&nbsp;/', ' ', $post->post_content );
+		$postContent   = str_replace( '&nbsp;', ' ', $post->post_content );
 		$oldPhraseHtml = aioseoBrokenLinkChecker()->helpers->escapeRegex( $link->phrase_html );
 		$pattern       = "/$oldPhraseHtml/i";
 
@@ -354,7 +354,7 @@ class Links {
 		$newPhraseHtml = preg_replace( "/(<a.*?href=\")(${oldUrl})(\".*?>)(${oldAnchor})(<\/a>)/i", "$1${escapedUrl}$3${escapedAnchor}$5", $link->phrase_html );
 
 		// Then, replace the phrase in the post content.
-		$postContent   = preg_replace( '/&nbsp;/', ' ', $post->post_content );
+		$postContent   = str_replace( '&nbsp;', ' ', $post->post_content );
 		$oldPhraseHtml = aioseoBrokenLinkChecker()->helpers->escapeRegex( $link->phrase_html );
 		$pattern       = "/$oldPhraseHtml/i";
 

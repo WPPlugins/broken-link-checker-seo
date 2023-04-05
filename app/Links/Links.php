@@ -31,10 +31,6 @@ class Links {
 	public function __construct() {
 		$this->data = new Data();
 
-		if ( ! aioseoBrokenLinkChecker()->license->isActive() ) {
-			return;
-		}
-
 		add_action( $this->scanActionName, [ $this, 'scanPosts' ], 11, 1 );
 		add_action( 'save_post', [ $this, 'scanPost' ], 21, 1 );
 

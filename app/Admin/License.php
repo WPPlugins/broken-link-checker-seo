@@ -49,7 +49,7 @@ class License {
 	public function __construct() {
 		$this->internalOptions = aioseoBrokenLinkChecker()->internalOptions;
 
-		$this->checkIfNeedsValidation();
+		add_action( 'init', [ $this, 'checkIfNeedsValidation' ] );
 	}
 
 	/**
@@ -191,6 +191,9 @@ class License {
 			$this->internalOptions->internal->license->quotaRemaining = intval( $response->broken_links_count );
 		}
 
+		// Cancel all Link Status scans. The next request will fire off a new one.
+		as_unschedule_all_actions( aioseoBrokenLinkChecker()->main->linkStatus->actionName );
+
 		return true;
 	}
 
@@ -255,6 +258,9 @@ class License {
 			]
 		);
 
+		// Cancel all Link Status scans.
+		as_unschedule_all_actions( aioseoBrokenLinkChecker()->main->linkStatus->actionName );
+
 		return true;
 	}
 
@@ -281,7 +287,7 @@ class License {
 	 * @return bool Whether the license is expired.
 	 */
 	public function isExpired() {
-		$networkIsExpired = false; // $this->isNetworkLicensed() && aioseoBrokenLinkChecker()->networkLicense->isExpired();
+		$networkIsExpired = false;
 		$licenseKey       = $this->internalOptions->internal->license->licenseKey;
 		if ( empty( $licenseKey ) ) {
 			return $networkIsExpired;
@@ -305,7 +311,7 @@ class License {
 	 * @return bool Whether the license is disabled.
 	 */
 	public function isDisabled() {
-		$networkIsDisabled = false; // $this->isNetworkLicensed() && aioseoBrokenLinkChecker()->networkLicense->isDisabled();
+		$networkIsDisabled = false;
 		$licenseKey        = $this->internalOptions->internal->license->licenseKey;
 		if ( empty( $licenseKey ) ) {
 			return $networkIsDisabled;
@@ -322,7 +328,7 @@ class License {
 	 * @return bool Whether the license is invalid.
 	 */
 	public function isInvalid() {
-		$networkIsInvalid = false; // $this->isNetworkLicensed() && aioseoBrokenLinkChecker()->networkLicense->isInvalid();
+		$networkIsInvalid = false;
 		$licenseKey       = $this->internalOptions->internal->license->licenseKey;
 		if ( empty( $licenseKey ) ) {
 			return $networkIsInvalid;
@@ -339,7 +345,7 @@ class License {
 	 * @return bool Whether the license is active.
 	 */
 	public function isActive() {
-		$networkIsActive = false; // $this->isNetworkLicensed() && aioseoBrokenLinkChecker()->networkLicense->isActive();
+		$networkIsActive = false;
 		$licenseKey      = $this->internalOptions->internal->license->licenseKey;
 		if ( empty( $licenseKey ) ) {
 			return $networkIsActive;
@@ -356,12 +362,6 @@ class License {
 	 * @return string The license level.
 	 */
 	public function getLicenseLevel() {
-		/* $networkLicenseLevel = $this->isNetworkLicensed() ? aioseoBrokenLinkChecker()->networkLicense->getLicenseLevel() : 'Unknown';
-		$licenseKey          = $this->internalOptions->internal->license->licenseKey;
-		if ( empty( $licenseKey ) ) {
-			return $networkLicenseLevel;
-		} */
-
 		return $this->internalOptions->internal->license->level;
 	}
 

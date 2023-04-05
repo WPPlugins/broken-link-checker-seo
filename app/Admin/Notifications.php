@@ -220,8 +220,7 @@ class Notifications {
 			return true;
 		}
 
-		// TODO: Add this back in after we've figured out licensing.
-		/* // If we are targeting unlicensed users.
+		// If we are targeting unlicensed users.
 		if ( 'free' === $type && ! aioseoBrokenLinkChecker()->license->isActive() ) {
 			return true;
 		}
@@ -229,7 +228,7 @@ class Notifications {
 		// If we are targeting licensed users.
 		if ( 'licensed' === $type && aioseoBrokenLinkChecker()->license->isActive() ) {
 			return true;
-		} */
+		}
 
 		// Store notice if version matches.
 		if ( $this->versionMatch( aioseoBrokenLinkChecker()->version, $type ) ) {

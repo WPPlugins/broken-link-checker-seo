@@ -27,10 +27,9 @@ class Activate {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param  bool $networkWide Whether or not this is a network wide activation.
 	 * @return void
 	 */
-	public function activate( $networkWide ) { // phpcs:ignore VariableAnalysis.CodeAnalysis.VariableAnalysis.UnusedVariable
+	public function activate() {
 		aioseoBrokenLinkChecker()->access->addCapabilities();
 
 		// Set the activation timestamps.

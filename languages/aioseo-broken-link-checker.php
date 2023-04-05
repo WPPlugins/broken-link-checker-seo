@@ -14,7 +14,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/links/views/BrokenLinks/InfoModal.vue:191
 	_n( '%1$d second', '%1$d seconds', 0, 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:143
+	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:146
 	// Translators: 1 - The name of one of our partner plugins.
 	__( '%1$s has an intuitive setup wizard to guide you through the setup process.', 'aioseo-broken-link-checker' ),
 
@@ -26,7 +26,7 @@ $generated_i18n_strings = [
 	// Translators: 1 - The plugin name ("All in One SEO"), 2 - Company name ("Awesome Motive").
 	__( '%1$s is brought to you by %2$s, the same team that’s behind the largest WordPress resource site, WPBeginner, the most popular lead-generation software, OptinMonster, the best WordPress analytics plugin, MonsterInsights and many more.', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:127
+	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:130
 	// Translators: 1 - The name of one of our partner plugins.
 	__( '%1$s is the perfect WordPress SEO plugin for YOU. Here’s why over 3,000,000+ smart business owners, marketers, and web developers love %2$s plugin for WordPress, and you will too!.', 'aioseo-broken-link-checker' ),
 
@@ -39,8 +39,8 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/about/views/AboutUs.vue:178
 	__( 'Activate', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:122
-	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:133
+	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:125
+	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:136
 	// Translators: 1 - The addon or plugin name.
 	// Translators: [DUPLICATE] 1 - The name of one of our partner plugins.
 	__( 'Activate %1$s', 'aioseo-broken-link-checker' ),
@@ -48,7 +48,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/about/views/AboutUs.vue:183
 	__( 'Activated', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:152
+	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:155
 	__( 'Advanced SEO Modules', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/pages/links/views/Settings.vue:163
@@ -62,7 +62,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:268
 	__( 'Anchor', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:154
+	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:157
 	__( 'And More...', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/pages/links/views/BrokenLinks/Table.vue:280
@@ -87,7 +87,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/links/router/paths.js:19
 	__( 'Broken Links', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:113
+	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:116
 	__( 'Built by the team behind %1$s.', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/pages/links/views/BrokenLinks/EditUrl.vue:51
@@ -227,10 +227,10 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/about/views/AboutUs.vue:177
 	__( 'Install Plugin', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:150
+	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:153
 	__( 'Internal Link Assistant', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:117
+	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:120
 	__( 'Join 3,000,000+ Professionals who use %1$s to Improve Their Website Search Rankings.', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/standalone/setup-wizard/views/Success.vue:100
@@ -239,7 +239,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/standalone/setup-wizard/views/Success.vue:99
 	__( 'Join our Community', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:146
+	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:149
 	__( 'Launch Setup Wizard', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/plugins/constants.js:13
@@ -296,7 +296,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/plugins/constants.js:10
 	__( 'On', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:148
+	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:151
 	__( 'On-Page SEO Analysis', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/components/common/license/Index.vue:106
@@ -342,7 +342,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/links/views/BrokenLinks/InfoModal.vue:173
 	__( 'Redirect Count', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:151
+	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:154
 	__( 'Redirection Manager', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/plugins/constants.js:18
@@ -354,7 +354,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/links/views/BrokenLinks/InfoModal.vue:174
 	__( 'Response Time', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:149
+	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:152
 	__( 'Rich Snippets Schema', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/mixins/Wizard.js:9
@@ -375,7 +375,7 @@ $generated_i18n_strings = [
 	// Translators: 1 - The plugin name ("Broken Link Checker").
 	__( 'Select which Post Statuses you want to enable %1$s for.', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:153
+	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:156
 	__( 'SEO Optimizer', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/pages/seo-settings/router/paths.js:19
@@ -384,7 +384,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/links/router/paths.js:29
 	__( 'Settings', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:138
+	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:141
 	// Translators: 1 - The name of one of our partner plugins.
 	__( 'Setup %1$s', 'aioseo-broken-link-checker' ),
 

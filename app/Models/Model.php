@@ -160,7 +160,7 @@ class Model implements \JsonSerializable {
 		}
 
 		foreach ( (array) $array as $key => $value ) {
-			trim( $key );
+			$key        = trim( $key );
 			$this->$key = $value;
 
 			if ( null === $value && in_array( $key, $this->nullFields, true ) ) {
@@ -179,7 +179,6 @@ class Model implements \JsonSerializable {
 
 			if ( in_array( $key, $this->numericFields, true ) ) {
 				$this->$key = (int) $value;
-				continue;
 			}
 		}
 	}
@@ -314,8 +313,9 @@ class Model implements \JsonSerializable {
 	public function save() {
 		$fields = $this->transform( $this->filter( (array) get_object_vars( $this ) ) );
 
-		$id = null;
-		if ( count( $fields ) > 0 ) {
+		$id   = null;
+		$date = gmdate( 'Y-m-d H:i:s' );
+		if ( ! empty( $fields ) ) {
 			$pk = $this->pk;
 
 			if ( isset( $this->$pk ) && '' !== $this->$pk ) {
@@ -328,7 +328,7 @@ class Model implements \JsonSerializable {
 
 				if ( ! $query->nullSet() ) {
 					// Row exists in database.
-					$fields['updated'] = gmdate( 'Y-m-d H:i:s' );
+					$fields['updated'] = $date;
 					aioseoBrokenLinkChecker()->core->db
 						->update( $this->table )
 						->set( $fields )
@@ -338,8 +338,8 @@ class Model implements \JsonSerializable {
 				} else {
 					// Row does not exist.
 					$fields[ $pk ]     = $pkv;
-					$fields['created'] = gmdate( 'Y-m-d H:i:s' );
-					$fields['updated'] = gmdate( 'Y-m-d H:i:s' );
+					$fields['created'] = $date;
+					$fields['updated'] = $date;
 
 					$id = aioseoBrokenLinkChecker()->core->db
 						->insert( $this->table )
@@ -352,8 +352,8 @@ class Model implements \JsonSerializable {
 					}
 				}
 			} else {
-				$fields['created'] = gmdate( 'Y-m-d H:i:s' );
-				$fields['updated'] = gmdate( 'Y-m-d H:i:s' );
+				$fields['created'] = $date;
+				$fields['updated'] = $date;
 
 				$id = aioseoBrokenLinkChecker()->core->db
 					->insert( $this->table )

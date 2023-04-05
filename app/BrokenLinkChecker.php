@@ -126,10 +126,8 @@ namespace AIOSEO\BrokenLinkChecker {
 					status_header( 500 );
 					wp_die( esc_html__( 'Plugin is missing required dependencies. Please contact support for more information.', 'aioseo-broken-link-checker' ) );
 				}
-				require AIOSEO_BROKEN_LINK_CHECKER_DIR . $path;
+				require_once AIOSEO_BROKEN_LINK_CHECKER_DIR . $path;
 			}
-
-			add_action( 'plugins_loaded', [ $this, 'actionScheduler' ], 10 );
 
 			$this->loadVersion();
 		}
@@ -162,24 +160,6 @@ namespace AIOSEO\BrokenLinkChecker {
 		}
 
 		/**
-		 * Ensure our action scheduler tables are always set.
-		 *
-		 * @since 1.0.0
-		 *
-		 * @return void
-		 */
-		public function actionScheduler() {
-			// Only need to run this check in the admin.
-			if ( ! is_admin() ) {
-				return;
-			}
-
-			if ( class_exists( 'ActionScheduler' ) && class_exists( 'ActionScheduler_ListTable' ) ) {
-				new Utils\ActionScheduler();
-			}
-		}
-
-		/**
 		 * Runs before we load the plugin.
 		 *
 		 * @since 1.0.0
@@ -203,13 +183,13 @@ namespace AIOSEO\BrokenLinkChecker {
 			$this->helpers         = new Utils\Helpers();
 			$this->options         = new Options\Options();
 			$this->updates         = new Main\Updates();
+			$this->actionScheduler = new Utils\ActionScheduler();
 			$this->license         = new Admin\License();
 			$this->access          = new Utils\Access();
 			$this->main            = new Main\Main();
 			$this->api             = new Api\Api();
 			$this->standalone      = new Standalone\Standalone();
 			$this->notifications   = new Admin\Notifications();
-			$this->actionScheduler = new Utils\ActionScheduler();
 
 			new Admin\Admin();
 

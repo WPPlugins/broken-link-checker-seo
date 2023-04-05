@@ -41,7 +41,7 @@ class PostsTerms {
 			$objects   = aioseoBrokenLinkChecker()->core->db
 				->start( 'posts' )
 				->select( 'ID, post_type, post_title, post_name' )
-				->whereRaw( "( post_title LIKE '%{$escapedSearchTerm}%' OR post_name LIKE '%{$escapedSearchTerm}%' OR ID = '{$searchTerm}' )" )
+				->whereRaw( "( post_title LIKE '%{$escapedSearchTerm}%' OR post_name LIKE '%{$escapedSearchTerm}%' OR ID = '{$escapedSearchTerm}' )" )
 				->whereIn( 'post_type', $postTypes )
 				->whereIn( 'post_status', [ 'publish', 'draft', 'future', 'pending' ] )
 				->orderBy( 'post_title' )

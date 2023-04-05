@@ -30,7 +30,7 @@ class LinkStatus {
 	 *
 	 * @var string
 	 */
-	private $scanActionName = 'aioseo_blc_link_status_scan';
+	public $scanActionName = 'aioseo_blc_link_status_scan';
 
 	/**
 	 * Class constructor.
@@ -133,6 +133,8 @@ class LinkStatus {
 			empty( $responseBody->scanId ) ||
 			! isset( $responseBody->quotaRemaining )
 		) {
+			aioseoBrokenLinkChecker()->actionScheduler->scheduleSingle( $this->scanActionName, MINUTE_IN_SECONDS, [], true );
+
 			return;
 		}
 
@@ -184,7 +186,7 @@ class LinkStatus {
 
 			aioseoBrokenLinkChecker()->actionScheduler->scheduleSingle( $this->scanActionName, MINUTE_IN_SECONDS, [], true );
 
-			return false;
+			return;
 		}
 
 		$this->parseResults( $responseBody );

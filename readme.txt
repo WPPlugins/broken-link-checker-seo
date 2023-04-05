@@ -4,7 +4,7 @@ Tags: broken links, internal link, external link, links, test links, check links
 Tested up to: 6.2
 Requires at least: 5.0
 Requires PHP: 5.6
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.txt
 
@@ -77,6 +77,10 @@ Visit <a href="http://www.wpbeginner.com/" rel="friend" title="WPBeginner">WPBeg
 
 == Changelog ==
 
+**New in Version 1.0.2**
+
+* Updated: New Link Status scan is fired off immmediately after user connects to their account.
+
 **New in Version 1.0.1**
 
 * Fixed: Link status scan ID sometimes not stored correctly.
@@ -89,6 +93,6 @@ Visit <a href="http://www.wpbeginner.com/" rel="friend" title="WPBeginner">WPBeg
 
 == Upgrade Notice ==
 
-= 1.0.1 =
+= 1.0.2 =
 
 This update adds major improvements and bug fixes.

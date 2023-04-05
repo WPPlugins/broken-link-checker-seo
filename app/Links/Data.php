@@ -187,10 +187,13 @@ class Data {
 			}
 
 			$path = ! empty( $parsedUrl['path'] ) ? untrailingslashit( $parsedUrl['path'] ) : '';
-			if ( $path && preg_match( '/\.(.*?)$/i', $path, $extension ) ) {
-				if ( ! empty( $extension[1] ) && in_array( $extension[1], $this->ignoredExtensions, true ) ) {
-					continue;
-				}
+			if (
+				$path &&
+				preg_match( '/\.(.*?)$/i', $path, $extension ) &&
+				! empty( $extension[1] ) &&
+				in_array( $extension[1], $this->ignoredExtensions, true )
+			) {
+				continue;
 			}
 
 			// NOTE: We need to check this here before we strip off the "www" part.

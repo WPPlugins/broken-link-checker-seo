@@ -83,6 +83,7 @@ trait Vue {
 		switch ( $currentPage ) {
 			case 'about':
 				$this->addAboutData();
+				break;
 			case 'links':
 				$this->addLinksReportData();
 				break;
@@ -180,6 +181,7 @@ trait Vue {
 			case 'all':
 				$rows      = Models\Link::rowQuery( 'all', $limit, $offset, $whereClause );
 				$totalRows = Models\Link::rowCountQuery( 'all', $whereClause );
+				break;
 			default:
 				break;
 		}
