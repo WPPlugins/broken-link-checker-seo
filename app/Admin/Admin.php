@@ -99,7 +99,7 @@ class Admin {
 		$hook = add_menu_page(
 			__( 'Broken Links', 'aioseo-broken-link-checker' ),
 			__( 'Broken Links', 'aioseo-broken-link-checker' ),
-			'edit_plugins',
+			'aioseo_blc_broken_links_page',
 			$this->pageSlug,
 			[ $this, 'renderMenuPage' ],
 			'data:image/svg+xml;base64,' . base64_encode( aioseoBrokenLinkChecker()->helpers->icon() )
@@ -133,7 +133,7 @@ class Admin {
 			$this->pageSlug,
 			__( 'SEO Settings', 'aioseo-broken-link-checker' ),
 			__( 'SEO Settings', 'aioseo-broken-link-checker' ),
-			'edit_plugins',
+			'aioseo_blc_about_us_page',
 			$this->pageSlug . '-seo-settings',
 			[ $this, 'renderMenuPage' ]
 		);
@@ -144,7 +144,7 @@ class Admin {
 			$this->pageSlug,
 			__( 'About Us', 'aioseo-broken-link-checker' ),
 			__( 'About Us', 'aioseo-broken-link-checker' ),
-			'edit_plugins',
+			'aioseo_blc_about_us_page',
 			$this->pageSlug . '-about',
 			[ $this, 'renderMenuPage' ]
 		);

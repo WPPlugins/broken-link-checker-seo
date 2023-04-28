@@ -4,7 +4,7 @@ Tags: broken links, internal link, external link, links, test links, check links
 Tested up to: 6.2
 Requires at least: 5.0
 Requires PHP: 5.6
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.txt
 
@@ -15,6 +15,12 @@ Broken Link Checker by AIOSEO is an essential tool for ensuring that all interna
 === Broken Link Checker by AIOSEO - Easily Fix/Monitor Internal and External links ===
 
 The Broken Link Checker by AIOSEO for WordPress is a must-have tool for website owners and managers. Its granular control and detailed reporting features ensure that your website's links are healthy and functioning correctly, providing your visitors with a seamless browsing experience. With this plugin, you can detect and fix broken links quickly and easily, ensuring that your website is always up-to-date and running smoothly.
+
+Unlike other broken link checker plugins, **AIOSEO's Broken Link Checker is offered as a SaaS and requires an AIOSEO account**. This means that the tool is hosted on the AIOSEO servers, rather than being installed on your website's server. **This approach has several benefits, including preventing your server IP from being blocked, and avoiding hosting providers from forcing you to upgrade** due to increased resource usage.
+
+By using Broken Link Checker as a SaaS, you can rest assured that your website's performance won't be negatively affected, and that you'll have access to the most up-to-date version of the service at all times. Additionally, it's incredibly user-friendly and provides actionable recommendations for fixing broken links, making it an essential tool for maintaining the health and functionality of your website.
+
+When you install this plugin, you’ll have the opportunity to register for a free account that includes scanning up to 200 internal links. Those 200 link credits will NEVER expire, and you’ll only be upgraded if you scan more than 200 links during the lifetime of your account. Or, if you already have an AIOSEO Broken Link Checker subscription, you can simply connect this plugin to it.
 
 === Link Monitoring ===
 
@@ -77,6 +83,10 @@ Visit <a href="http://www.wpbeginner.com/" rel="friend" title="WPBeginner">WPBeg
 
 == Changelog ==
 
+**New in Version 1.0.3**
+
+* Fixed: Admin menu is no longer restricted to users with "edit_plugins" capability.
+
 **New in Version 1.0.2**
 
 * Updated: New Link Status scan is fired off immmediately after user connects to their account.
@@ -93,6 +103,6 @@ Visit <a href="http://www.wpbeginner.com/" rel="friend" title="WPBeginner">WPBeg
 
 == Upgrade Notice ==
 
-= 1.0.2 =
+= 1.0.3 =
 
 This update adds major improvements and bug fixes.
