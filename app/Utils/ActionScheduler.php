@@ -99,7 +99,7 @@ class ActionScheduler {
 	public function cleanup( $actionId, $action ) {
 		if (
 			// Bail if this isn't one of our actions or if we're in a dev environment.
-			'aioseo_blc' !== $action->get_group() ||
+			$this->actionSchedulerGroup !== $action->get_group() ||
 			defined( 'AIOSEO_BROKEN_LINK_CHECKER_DEV_VERSION' ) ||
 			// Bail if the tables don't exist.
 			! aioseoBrokenLinkChecker()->core->db->tableExists( 'actionscheduler_actions' ) ||
@@ -115,7 +115,7 @@ class ActionScheduler {
 			"DELETE al FROM {$prefix}actionscheduler_logs as al
 			JOIN {$prefix}actionscheduler_actions as aa on `aa`.`action_id` = `al`.`action_id`
 			JOIN {$prefix}actionscheduler_groups as ag on `ag`.`group_id` = `aa`.`group_id`
-			WHERE `ag`.`slug` = 'aioseo'
+			WHERE `ag`.`slug` = '{$this->actionSchedulerGroup}'
 			AND `aa`.`status` IN ('complete', 'failed', 'canceled');"
 		);
 
@@ -123,7 +123,7 @@ class ActionScheduler {
 		aioseoBrokenLinkChecker()->core->db->execute(
 			"DELETE aa FROM {$prefix}actionscheduler_actions as aa
 			JOIN {$prefix}actionscheduler_groups as ag on `ag`.`group_id` = `aa`.`group_id`
-			WHERE `ag`.`slug` = 'aioseo'
+			WHERE `ag`.`slug` = '{$this->actionSchedulerGroup}'
 			AND `aa`.`status` IN ('complete', 'failed', 'canceled');"
 		);
 
@@ -131,7 +131,7 @@ class ActionScheduler {
 		aioseoBrokenLinkChecker()->core->db->execute(
 			"DELETE al FROM {$prefix}actionscheduler_logs as al
 			JOIN {$prefix}actionscheduler_actions as aa on `aa`.`action_id` = `al`.`action_id`
-			WHERE `aa`.`hook` LIKE 'aioseo_%'
+			WHERE `aa`.`hook` LIKE '{$this->actionSchedulerGroup}_%'
 			AND `aa`.`group_id` = 0
 			AND `aa`.`status` IN ('complete', 'failed', 'canceled');"
 		);
@@ -139,7 +139,7 @@ class ActionScheduler {
 		// Clean up actions that start with aioseo_ and have no group.
 		aioseoBrokenLinkChecker()->core->db->execute(
 			"DELETE aa FROM {$prefix}actionscheduler_actions as aa
-			WHERE `aa`.`hook` LIKE 'aioseo_%'
+			WHERE `aa`.`hook` LIKE '{$this->actionSchedulerGroup}_%'
 			AND `aa`.`group_id` = 0
 			AND `aa`.`status` IN ('complete', 'failed', 'canceled');"
 		);

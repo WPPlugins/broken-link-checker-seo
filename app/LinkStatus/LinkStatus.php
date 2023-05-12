@@ -30,7 +30,7 @@ class LinkStatus {
 	 *
 	 * @var string
 	 */
-	public $scanActionName = 'aioseo_blc_link_status_scan';
+	public $actionName = 'aioseo_blc_link_status_scan';
 
 	/**
 	 * Class constructor.
@@ -44,7 +44,7 @@ class LinkStatus {
 			return;
 		}
 
-		add_action( $this->scanActionName, [ $this, 'checkLinkStatuses' ], 11, 1 );
+		add_action( $this->actionName, [ $this, 'checkLinkStatuses' ], 11, 1 );
 		if ( ! is_admin() ) {
 			return;
 		}
@@ -61,8 +61,8 @@ class LinkStatus {
 	 */
 	public function scheduleScan() {
 		// If there is no action at all, schedule one.
-		if ( ! aioseoBrokenLinkChecker()->actionScheduler->isScheduled( $this->scanActionName ) ) {
-			aioseoBrokenLinkChecker()->actionScheduler->scheduleAsync( $this->scanActionName );
+		if ( ! aioseoBrokenLinkChecker()->actionScheduler->isScheduled( $this->actionName ) ) {
+			aioseoBrokenLinkChecker()->actionScheduler->scheduleAsync( $this->actionName );
 		}
 	}
 
@@ -86,7 +86,7 @@ class LinkStatus {
 		$linksToCheck = $this->data->getlinksToCheck();
 		if ( empty( $linksToCheck ) ) {
 			// If there are no links to check, wait 15 minutes.
-			aioseoBrokenLinkChecker()->actionScheduler->scheduleSingle( $this->scanActionName, 15 * MINUTE_IN_SECONDS, [], true );
+			aioseoBrokenLinkChecker()->actionScheduler->scheduleSingle( $this->actionName, 15 * MINUTE_IN_SECONDS, [], true );
 
 			return;
 		}
@@ -114,13 +114,13 @@ class LinkStatus {
 		$responseCode = (int) wp_remote_retrieve_response_code( $response );
 
 		if ( 401 === $responseCode ) {
-			aioseoBrokenLinkChecker()->actionScheduler->scheduleSingle( $this->scanActionName, DAY_IN_SECONDS + wp_rand( 60, 600 ), [], true );
+			aioseoBrokenLinkChecker()->actionScheduler->scheduleSingle( $this->actionName, DAY_IN_SECONDS + wp_rand( 60, 600 ), [], true );
 
 			return;
 		}
 
 		if ( 418 === $responseCode ) {
-			aioseoBrokenLinkChecker()->actionScheduler->scheduleSingle( $this->scanActionName, HOUR_IN_SECONDS + wp_rand( 60, 600 ), [], true );
+			aioseoBrokenLinkChecker()->actionScheduler->scheduleSingle( $this->actionName, HOUR_IN_SECONDS + wp_rand( 60, 600 ), [], true );
 
 			return;
 		}
@@ -133,7 +133,7 @@ class LinkStatus {
 			empty( $responseBody->scanId ) ||
 			! isset( $responseBody->quotaRemaining )
 		) {
-			aioseoBrokenLinkChecker()->actionScheduler->scheduleSingle( $this->scanActionName, MINUTE_IN_SECONDS, [], true );
+			aioseoBrokenLinkChecker()->actionScheduler->scheduleSingle( $this->actionName, MINUTE_IN_SECONDS, [], true );
 
 			return;
 		}
@@ -146,7 +146,7 @@ class LinkStatus {
 			aioseoBrokenLinkChecker()->license->activate();
 		}
 
-		aioseoBrokenLinkChecker()->actionScheduler->scheduleSingle( $this->scanActionName, MINUTE_IN_SECONDS, [], true );
+		aioseoBrokenLinkChecker()->actionScheduler->scheduleSingle( $this->actionName, MINUTE_IN_SECONDS, [], true );
 	}
 
 	/**
@@ -166,13 +166,13 @@ class LinkStatus {
 		$responseCode = (int) wp_remote_retrieve_response_code( $response );
 
 		if ( 401 === $responseCode ) {
-			aioseoBrokenLinkChecker()->actionScheduler->scheduleSingle( $this->scanActionName, DAY_IN_SECONDS + wp_rand( 60, 600 ), [], true );
+			aioseoBrokenLinkChecker()->actionScheduler->scheduleSingle( $this->actionName, DAY_IN_SECONDS + wp_rand( 60, 600 ), [], true );
 
 			return;
 		}
 
 		if ( 418 === $responseCode ) {
-			aioseoBrokenLinkChecker()->actionScheduler->scheduleSingle( $this->scanActionName, HOUR_IN_SECONDS + wp_rand( 60, 600 ), [], true );
+			aioseoBrokenLinkChecker()->actionScheduler->scheduleSingle( $this->actionName, HOUR_IN_SECONDS + wp_rand( 60, 600 ), [], true );
 
 			return;
 		}
@@ -180,11 +180,11 @@ class LinkStatus {
 		$responseBody = json_decode( wp_remote_retrieve_body( $response ) );
 		if ( is_wp_error( $response ) && 200 !== $responseCode || empty( $responseBody->success ) ) {
 			// If the scan data cannot be found on the server, wipe the scan ID so the scan restarts.
-			if ( ! empty( $responseBody->message ) && 'missing-scan-data' === strtolower( $responseBody->error ) ) {
+			if ( ! empty( $responseBody->message ) && ! empty( $responseBody->error ) && 'missing-scan-data' === strtolower( $responseBody->error ) ) {
 				aioseoBrokenLinkChecker()->internalOptions->internal->scanId = '';
 			}
 
-			aioseoBrokenLinkChecker()->actionScheduler->scheduleSingle( $this->scanActionName, MINUTE_IN_SECONDS, [], true );
+			aioseoBrokenLinkChecker()->actionScheduler->scheduleSingle( $this->actionName, MINUTE_IN_SECONDS, [], true );
 
 			return;
 		}

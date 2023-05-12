@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'awesomemotive/aioseo-broken-link-checker',
-        'pretty_version' => 'dev-develop',
-        'version' => 'dev-develop',
-        'reference' => 'faafa1bd87ff7edbae58926d4b6ed41e4479d1e9',
+        'pretty_version' => 'dev-master',
+        'version' => 'dev-master',
+        'reference' => 'b54d65d24e005c391b0ad5cbba9f1fac5578f564',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'awesomemotive/aioseo-broken-link-checker' => array(
-            'pretty_version' => 'dev-develop',
-            'version' => 'dev-develop',
-            'reference' => 'faafa1bd87ff7edbae58926d4b6ed41e4479d1e9',
+            'pretty_version' => 'dev-master',
+            'version' => 'dev-master',
+            'reference' => 'b54d65d24e005c391b0ad5cbba9f1fac5578f564',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

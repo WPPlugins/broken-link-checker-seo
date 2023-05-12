@@ -144,7 +144,7 @@ class Helpers {
 
 		$post  = get_post( $postId );
 		$title = $post->post_title;
-		$title = $title ? $title : __( '(no title)', 'default' );
+		$title = $title ? $title : __( '(no title)' ); // phpcs:ignore AIOSEO.Wp.I18n.MissingArgDomain
 
 		$titles[ $postId ] = $this->decodeHtmlEntities( $title );
 

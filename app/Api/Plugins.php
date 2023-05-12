@@ -79,7 +79,7 @@ class Plugins {
 		$body    = $request->get_json_params();
 		$plugins = ! empty( $body['plugins'] ) ? $body['plugins'] : [];
 		$network = ! empty( $body['network'] ) ? $body['network'] : false;
-		$error   = esc_html__( 'Deactivation failed. Please check permissions and try again.', 'all-in-one-seo-pack' );
+		$error   = esc_html__( 'Deactivation failed. Please check permissions and try again.', 'aioseo-broken-link-checker' );
 
 		if ( ! is_array( $plugins ) ) {
 			return new \WP_REST_Response( [

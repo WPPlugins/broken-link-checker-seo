@@ -4,7 +4,7 @@ Tags: broken links, internal link, external link, links, test links, check links
 Tested up to: 6.2
 Requires at least: 5.0
 Requires PHP: 5.6
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.txt
 
@@ -83,19 +83,28 @@ Visit <a href="http://www.wpbeginner.com/" rel="friend" title="WPBeginner">WPBeg
 
 == Changelog ==
 
+**New in Version 1.0.4**
+
+* Updated: Significant performance improvements to the recurrent broken links scan.
+* Updated: Moved Post Title and URL values in URL info modal to their own rows to provide them with a bit more space.
+* Fixed: HTML anchors and URL params are now stripped from URLs before they are indexed and checked.
+* Fixed: URLs with capitals are no longer lowercased before being checked.
+* Fixed: Plugin conflicts due to Vue version mismatches.
+* Fixed: Action Scheduler actions now automatically clean up their logs after they ran successfully.
+
 **New in Version 1.0.3**
 
 * Fixed: Admin menu is no longer restricted to users with "edit_plugins" capability.
 
 **New in Version 1.0.2**
 
-* Updated: New Link Status scan is fired off immmediately after user connects to their account.
+* Updated: Broken links scan starts immmediately after user connects to their account.
 
 **New in Version 1.0.1**
 
-* Fixed: Link status scan ID sometimes not stored correctly.
+* Fixed: Link status scan ID sometimes not stored correctly, causing the scan to be rescheduled.
 * Fixed: Dismissed links are no longer periodically rechecked.
-* Fixed: CSS issue when user has a high quota.
+* Fixed: CSS issue when user has a very high quota.
 
 **New in Version 1.0.0**
 
@@ -103,6 +112,6 @@ Visit <a href="http://www.wpbeginner.com/" rel="friend" title="WPBeginner">WPBeg
 
 == Upgrade Notice ==
 
-= 1.0.3 =
+= 1.0.4 =
 
 This update adds major improvements and bug fixes.

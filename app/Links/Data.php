@@ -24,6 +24,15 @@ class Data {
 	private $ignoredExtensions = [];
 
 	/**
+	 * The parsed URL.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @var string
+	 */
+	private $parsedUrl = '';
+
+	/**
 	 * Class constructor.
 	 *
 	 * @since 1.0.0
@@ -173,34 +182,27 @@ class Data {
 				continue;
 			}
 
-			$url       = $matches[4][ $k ];
-			$parsedUrl = wp_parse_url( $url );
-			if ( empty( $parsedUrl ) ) {
+			$this->setParsedUrl( $matches[4][ $k ] );
+			if ( empty( $this->parsedUrl ) ) {
 				continue;
 			}
 
-			$hostname = $parsedUrl['host'];
-			// If the URL is relative, add the hostname of the site.
-			if ( ! $hostname ) {
-				$hostname = $this->getHostname();
-				$url      = get_site_url() . $url;
-			}
-
-			$path = ! empty( $parsedUrl['path'] ) ? untrailingslashit( $parsedUrl['path'] ) : '';
 			if (
-				$path &&
-				preg_match( '/\.(.*?)$/i', $path, $extension ) &&
+				! empty( $this->parsedUrl['path'] ) &&
+				preg_match( '/\.(.*?)$/i', ! empty( $this->parsedUrl['path'] ), $extension ) &&
 				! empty( $extension[1] ) &&
 				in_array( $extension[1], $this->ignoredExtensions, true )
 			) {
 				continue;
 			}
 
+			$url = $this->parsedUrl['scheme'] . '://' . $this->parsedUrl['host'] . $this->parsedUrl['path'];
+
 			// NOTE: We need to check this here before we strip off the "www" part.
 			// Otherwise we will not be able to detect internal links on sites running on "www".
-			$isInternal = $hostname === $this->getHostname();
+			$isInternal = $this->parsedUrl['host'] === $this->getHostname();
 
-			$hostname = aioseoBrokenLinkChecker()->helpers->pregReplace( '/www\./i', '', $hostname );
+			$hostname = aioseoBrokenLinkChecker()->helpers->pregReplace( '/www\./i', '', $this->parsedUrl['host'] );
 			$anchor   = wp_strip_all_tags( $matches[6][ $k ] );
 			// Remove trailing URL tags. The regex isn't sufficient for this.
 			$phrase = wp_strip_all_tags( $matches[0][ $k ] );
@@ -283,6 +285,32 @@ class Data {
 		}
 
 		return $siteUrl;
+	}
+
+	/**
+	 * Sets the parsed URL.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param  string $url The URL to parse.
+	 * @return void
+	 */
+	private function setParsedUrl( $url ) {
+		$parsedUrl = wp_parse_url( $url );
+		if ( empty( $parsedUrl ) ) {
+			return;
+		}
+
+		// If the URL is relative, add the hostname of the site.
+		if ( empty( $parsedUrl['host'] ) ) {
+			$parsedUrl['host'] = $this->getHostname();
+		}
+
+		if ( ! empty( $parsedUrl['path'] ) ) {
+			$parsedUrl['path'] = untrailingslashit( $parsedUrl['path'] );
+		}
+
+		$this->parsedUrl = $parsedUrl;
 	}
 
 	/**

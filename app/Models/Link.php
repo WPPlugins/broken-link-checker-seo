@@ -111,7 +111,7 @@ class Link extends Model {
 					$v = rest_sanitize_boolean( $v );
 					break;
 				case 'url':
-					$v = strtolower( esc_url( $v ) );
+					$v = esc_url( $v );
 					break;
 				case 'url_hash':
 				case 'hostname':

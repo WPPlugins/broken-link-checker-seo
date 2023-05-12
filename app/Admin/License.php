@@ -411,6 +411,7 @@ class License {
 	 */
 	public function sendLicenseRequest( $type, $licenseKey, $domains ) {
 		$payload = [
+			'sku'         => 'aioseo-broken-link-checker',
 			'version'     => AIOSEO_BROKEN_LINK_CHECKER_VERSION,
 			'php_version' => PHP_VERSION,
 			'license'     => $licenseKey,
