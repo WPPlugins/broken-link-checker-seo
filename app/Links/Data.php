@@ -167,7 +167,7 @@ class Data {
 		 * 10 - The ending punctuation mark.
 		 */
 		preg_match_all(
-			'/(([^\r\n.?!]*)<t?a[^>]*?href=(\"|\')([^\"\']*?)(\"|\')[^>]*?>([\s\w\W]*?)<\/t?a>|<!-- wp:core-embed\/wordpress {"url":"([^"]*?)"[^}]*?"} -->|(?:>|&nbsp;|\s)((?:(?:http|ftp|https)\:\/\/)(?:[\w_-]+(?:(?:\.[\w_-]+)+))(?:[\w.,@?^=%&:\/~+#-]*[\w@?^=%&\/~+#-]))(?:<|&nbsp;|\s))([^<>.?!\r\n]*)([.?!]?)/i', // phpcs:disable Generic.Files.LineLength.MaxExceeded
+			'/(([^\r\n.?!]*)<t?a[^>]*?href=(\"|\')(?!tel:|mailto:)([^\"\']*?)(\"|\')[^>]*?>([\s\w\W]*?)<\/t?a>|<!-- wp:core-embed\/wordpress {"url":"([^"]*?)"[^}]*?"} -->|(?:>|&nbsp;|\s)((?:(?:http|ftp|https)\:\/\/)(?:[\w_-]+(?:(?:\.[\w_-]+)+))(?:[\w.,@?^=%&:\/~+#-]*[\w@?^=%&\/~+#-]))(?:<|&nbsp;|\s))([^<>.?!\r\n]*)([.?!]?)/i', // phpcs:disable Generic.Files.LineLength.MaxExceeded
 			$postContent,
 			$matches
 		);
@@ -304,10 +304,6 @@ class Data {
 		// If the URL is relative, add the hostname of the site.
 		if ( empty( $parsedUrl['host'] ) ) {
 			$parsedUrl['host'] = $this->getHostname();
-		}
-
-		if ( ! empty( $parsedUrl['path'] ) ) {
-			$parsedUrl['path'] = untrailingslashit( $parsedUrl['path'] );
 		}
 
 		$this->parsedUrl = $parsedUrl;

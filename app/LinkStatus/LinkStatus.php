@@ -258,7 +258,7 @@ class LinkStatus {
 			return;
 		}
 
-		$success       = 200 === (int) $url->data->status;
+		$success       = (int) $url->data->status < 400;
 		$redirectCount = count( $url->data->redirects );
 		$finalUrl      = $redirectCount ? $url->data->redirects[ $redirectCount - 1 ] : '';
 

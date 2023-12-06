@@ -78,7 +78,7 @@ class PluginUpgraderSilentAjax extends \Plugin_Upgrader {
 		'sugarCalendar' => 'https://wordpress.org/plugins/sugar-calendar-lite/',
 		'wpSimplePay'   => 'https://wordpress.org/plugins/stripe/',
 		'searchWp'      => 'https://searchwp.com/',
-		'affiliateWp'   => 'https://affiliatewp.com/',
+		'affiliateWp'   => 'https://affiliatewp.com/'
 	];
 
 	/**
@@ -90,6 +90,7 @@ class PluginUpgraderSilentAjax extends \Plugin_Upgrader {
 	 */
 	public $pluginSlugs = [
 		'aioseo'               => 'all-in-one-seo-pack/all_in_one_seo_pack.php',
+		'aioseoPro'            => 'all-in-one-seo-pack-pro/all_in_one_seo_pack.php',
 		'optinMonster'         => 'optinmonster/optin-monster-wp-api.php',
 		'wpForms'              => 'wpforms-lite/wpforms.php',
 		'wpFormsPro'           => 'wpforms/wpforms.php',
@@ -131,6 +132,7 @@ class PluginUpgraderSilentAjax extends \Plugin_Upgrader {
 	 */
 	public $pluginAdminUrls = [
 		'aioseo'               => 'admin.php?page=aioseo-settings',
+		'aioseoPro'            => 'admin.php?page=aioseo-settings',
 		'optinMonster'         => 'admin.php?page=optin-monster-api-settings',
 		'wpForms'              => 'admin.php?page=wpforms-settings',
 		'wpFormsPro'           => 'admin.php?page=wpforms-settings',

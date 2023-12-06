@@ -1,10 +1,10 @@
 === Broken Link Checker by AIOSEO – Easily Fix/Monitor Internal and External links ===
 Contributors: aioseo, smub, benjaminprojas
 Tags: broken links, internal link, external link, links, test links, check links, bad links, seo
-Tested up to: 6.2
+Tested up to: 6.4.2
 Requires at least: 5.0
 Requires PHP: 5.6
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.txt
 
@@ -83,6 +83,13 @@ Visit <a href="http://www.wpbeginner.com/" rel="friend" title="WPBeginner">WPBeg
 
 == Changelog ==
 
+**New in Version 1.0.5**
+
+* Updated: Significant improvement to link status scan success rate.
+* Updated: Links report is now ordered by newest URLs first.
+* Fixed: E-mail (mailto:) and callable (tel:) URLs are no longer indexed.
+* Fixed: Updating links not working in some cases due to missing trailing slash.
+
 **New in Version 1.0.4**
 
 * Updated: Significant performance improvements to the recurrent broken links scan.
@@ -112,6 +119,6 @@ Visit <a href="http://www.wpbeginner.com/" rel="friend" title="WPBeginner">WPBeg
 
 == Upgrade Notice ==
 
-= 1.0.4 =
+= 1.0.5 =
 
 This update adds major improvements and bug fixes.

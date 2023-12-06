@@ -42,6 +42,10 @@ class Updates {
 
 			aioseoBrokenLinkChecker()->internalOptions->internal->minimumLinkScanDate = date( 'Y-m-d H:i:s', time() );
 		}
+
+		if ( version_compare( $lastActiveVersion, '{next}', '<' ) ) {
+			$this->dropInvalidLinks();
+		}
 	}
 
 	/**
@@ -180,5 +184,26 @@ class Updates {
 				) {$charsetCollate};"
 			);
 		}
+	}
+
+	/**
+	 * Removes all mailto and tel links from the database.
+	 *
+	 * @since {next}
+	 *
+	 * @return void
+	 */
+	private function dropInvalidLinks() {
+		$tableName = aioseoBrokenLinkChecker()->core->db->prefix . 'aioseo_blc_links';
+
+		aioseoBrokenLinkChecker()->core->db->execute(
+			"DELETE FROM {$tableName} WHERE url LIKE 'mailto:%' OR url LIKE 'tel:%'"
+		);
+
+		$tableName = aioseoBrokenLinkChecker()->core->db->prefix . 'aioseo_blc_link_status';
+
+		aioseoBrokenLinkChecker()->core->db->execute(
+			"DELETE FROM {$tableName} WHERE url LIKE 'mailto:%' OR url LIKE 'tel:%'"
+		);
 	}
 }

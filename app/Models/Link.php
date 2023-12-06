@@ -191,7 +191,7 @@ class Link extends Model {
 			$query->whereRaw( $whereClause );
 		}
 
-		$query->orderBy( 'al.id' )
+		$query->orderBy( 'al.id DESC' )
 			->limit( $limit, $offset );
 
 		$rows = $query->run()->result();
