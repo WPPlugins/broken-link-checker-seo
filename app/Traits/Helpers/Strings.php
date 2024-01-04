@@ -261,4 +261,24 @@ trait Strings {
 
 		return $lowerCased[ $string ];
 	}
+
+	/**
+	 * Convert to camelCase.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @param  string $string     The string to convert.
+	 * @param  bool   $capitalize Whether to capitalize the first letter.
+	 * @return string             The converted string.
+	 */
+	public function toCamelCase( $string, $capitalize = false ) {
+		$string[0] = strtolower( $string[0] );
+		if ( $capitalize ) {
+			$string[0] = strtoupper( $string[0] );
+		}
+
+		return preg_replace_callback( '/_([a-z0-9])/', function ( $value ) {
+			return strtoupper( $value[1] );
+		}, $string );
+	}
 }

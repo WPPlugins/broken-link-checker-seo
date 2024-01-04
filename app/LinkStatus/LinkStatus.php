@@ -33,6 +33,15 @@ class LinkStatus {
 	public $actionName = 'aioseo_blc_link_status_scan';
 
 	/**
+	 * Data class instance.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @var Data
+	 */
+	public $data = null;
+
+	/**
 	 * Class constructor.
 	 *
 	 * @since 1.0.0
@@ -86,7 +95,7 @@ class LinkStatus {
 		$linksToCheck = $this->data->getlinksToCheck();
 		if ( empty( $linksToCheck ) ) {
 			// If there are no links to check, wait 15 minutes.
-			aioseoBrokenLinkChecker()->actionScheduler->scheduleSingle( $this->actionName, 15 * MINUTE_IN_SECONDS, [], true );
+			aioseoBrokenLinkChecker()->actionScheduler->scheduleSingle( $this->actionName, 15 * MINUTE_IN_SECONDS );
 
 			return;
 		}
@@ -114,13 +123,13 @@ class LinkStatus {
 		$responseCode = (int) wp_remote_retrieve_response_code( $response );
 
 		if ( 401 === $responseCode ) {
-			aioseoBrokenLinkChecker()->actionScheduler->scheduleSingle( $this->actionName, DAY_IN_SECONDS + wp_rand( 60, 600 ), [], true );
+			aioseoBrokenLinkChecker()->actionScheduler->scheduleSingle( $this->actionName, DAY_IN_SECONDS + wp_rand( 60, 600 ) );
 
 			return;
 		}
 
 		if ( 418 === $responseCode ) {
-			aioseoBrokenLinkChecker()->actionScheduler->scheduleSingle( $this->actionName, HOUR_IN_SECONDS + wp_rand( 60, 600 ), [], true );
+			aioseoBrokenLinkChecker()->actionScheduler->scheduleSingle( $this->actionName, HOUR_IN_SECONDS + wp_rand( 60, 600 ) );
 
 			return;
 		}
@@ -133,7 +142,7 @@ class LinkStatus {
 			empty( $responseBody->scanId ) ||
 			! isset( $responseBody->quotaRemaining )
 		) {
-			aioseoBrokenLinkChecker()->actionScheduler->scheduleSingle( $this->actionName, MINUTE_IN_SECONDS, [], true );
+			aioseoBrokenLinkChecker()->actionScheduler->scheduleSingle( $this->actionName, MINUTE_IN_SECONDS );
 
 			return;
 		}
@@ -142,11 +151,11 @@ class LinkStatus {
 		aioseoBrokenLinkChecker()->internalOptions->internal->license->quotaRemaining = $responseBody->quotaRemaining;
 		if ( aioseoBrokenLinkChecker()->internalOptions->internal->license->quota !== $responseBody->quota ) {
 			// If the quota changed, reactivate the license to pull in the latest date from the marketing site.
-			aioseoBrokenLinkChecker()->internalOptions->internal->license->quota = $response->quota;
+			aioseoBrokenLinkChecker()->internalOptions->internal->license->quota = $responseBody->quota;
 			aioseoBrokenLinkChecker()->license->activate();
 		}
 
-		aioseoBrokenLinkChecker()->actionScheduler->scheduleSingle( $this->actionName, MINUTE_IN_SECONDS, [], true );
+		aioseoBrokenLinkChecker()->actionScheduler->scheduleSingle( $this->actionName, MINUTE_IN_SECONDS );
 	}
 
 	/**
@@ -166,13 +175,13 @@ class LinkStatus {
 		$responseCode = (int) wp_remote_retrieve_response_code( $response );
 
 		if ( 401 === $responseCode ) {
-			aioseoBrokenLinkChecker()->actionScheduler->scheduleSingle( $this->actionName, DAY_IN_SECONDS + wp_rand( 60, 600 ), [], true );
+			aioseoBrokenLinkChecker()->actionScheduler->scheduleSingle( $this->actionName, DAY_IN_SECONDS + wp_rand( 60, 600 ) );
 
 			return;
 		}
 
 		if ( 418 === $responseCode ) {
-			aioseoBrokenLinkChecker()->actionScheduler->scheduleSingle( $this->actionName, HOUR_IN_SECONDS + wp_rand( 60, 600 ), [], true );
+			aioseoBrokenLinkChecker()->actionScheduler->scheduleSingle( $this->actionName, HOUR_IN_SECONDS + wp_rand( 60, 600 ) );
 
 			return;
 		}
@@ -184,7 +193,7 @@ class LinkStatus {
 				aioseoBrokenLinkChecker()->internalOptions->internal->scanId = '';
 			}
 
-			aioseoBrokenLinkChecker()->actionScheduler->scheduleSingle( $this->actionName, MINUTE_IN_SECONDS, [], true );
+			aioseoBrokenLinkChecker()->actionScheduler->scheduleSingle( $this->actionName, MINUTE_IN_SECONDS );
 
 			return;
 		}
@@ -194,7 +203,7 @@ class LinkStatus {
 		aioseoBrokenLinkChecker()->internalOptions->internal->license->quotaRemaining = $responseBody->quotaRemaining;
 		if ( aioseoBrokenLinkChecker()->internalOptions->internal->license->quota !== $responseBody->quota ) {
 			// If the quota changed, reactivate the license to pull in the latest date from the marketing site.
-			aioseoBrokenLinkChecker()->internalOptions->internal->license->quota = $response->quota;
+			aioseoBrokenLinkChecker()->internalOptions->internal->license->quota = $responseBody->quota;
 			aioseoBrokenLinkChecker()->license->activate();
 		}
 
@@ -267,7 +276,7 @@ class LinkStatus {
 		$linkStatus->http_status_code = (int) $url->data->status;
 		$linkStatus->redirect_count   = $redirectCount;
 		$linkStatus->final_url        = $finalUrl;
-		$linkStatus->request_duration = abs( $url->data->stats->loadTime );
+		$linkStatus->request_duration = ! empty( $url->data->stats->loadTime ) ? abs( $url->data->stats->loadTime ) : 0;
 		$linkStatus->scan_count       = $linkStatus->scan_count + 1;
 		$linkStatus->last_scan_date   = aioseoBrokenLinkChecker()->helpers->timeToMysql( time() );
 		$linkStatus->log              = [

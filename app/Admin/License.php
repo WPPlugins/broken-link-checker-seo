@@ -192,7 +192,7 @@ class License {
 		}
 
 		// Cancel all Link Status scans. The next request will fire off a new one.
-		as_unschedule_all_actions( aioseoBrokenLinkChecker()->main->linkStatus->actionName );
+		as_unschedule_all_actions( 'aioseo_blc_link_status_scan' );
 
 		return true;
 	}
@@ -293,9 +293,12 @@ class License {
 			return $networkIsExpired;
 		}
 
-		$expired = $this->internalOptions->internal->license->expired;
+		$expired = $this->internalOptions->internal->license->expired || $this->internalOptions->internal->license->expires < time();
 		if ( $expired ) {
-			return true;
+			$didActivationAttempt = $this->maybeReactivateExpiredLicense();
+
+			// If we tried to activate the license again, start over. Otherwise, return true.
+			return $didActivationAttempt ? $this->isExpired() : true;
 		}
 
 		$expires = $this->internalOptions->internal->license->expires;
@@ -445,6 +448,27 @@ class License {
 	 * @return bool
 	 */
 	public function isFree() {
-		return 'free' === strtolower( $this->getLicenseLevel() );
+		return 'free' === strtolower( (string) $this->getLicenseLevel() );
+	}
+
+	/**
+	 * Checks if the license is expired and attempts to activate it again.
+	 *
+	 * @since {next}
+	 *
+	 * @return bool True if an attempt was made to activate the license, false if not.
+	 */
+	private function maybeReactivateExpiredLicense() {
+		// If the license is expired, send out a request to check if it's still expired.
+		// We cache this for a few hours so we don't spam the server.
+		$transientName = 'expired_license_check';
+		if ( aioseoBrokenLinkChecker()->core->cache->get( $transientName ) ) {
+			return false;
+		}
+
+		$this->activate();
+		aioseoBrokenLinkChecker()->core->cache->update( $transientName, true, 4 * HOUR_IN_SECONDS );
+
+		return true;
 	}
 }

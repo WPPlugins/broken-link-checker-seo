@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Handles the registration, validation and authorization of routes.
+ * Handles the registration, validation and authorization of API routes.
  *
  * @since 1.0.0
  */
@@ -30,30 +30,37 @@ class Api {
 	 */
 	private $routes = [
 		// phpcs:disable WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound
-		'GET'  => [
+		'GET'    => [
 			'options' => [ 'callback' => [ 'VueSettings', 'getOptions' ], 'access' => 'everyone' ],
 			'ping'    => [ 'callback' => [ 'Ping', 'ping' ], 'access' => 'everyone' ]
 		],
-		'POST' => [
-			'license/activate'        => [ 'callback' => [ 'License', 'activate' ], 'access' => [ 'aioseo_blc_broken_links_page' ] ],
-			'license/deactivate'      => [ 'callback' => [ 'License', 'deactivate' ], 'access' => [ 'aioseo_blc_broken_links_page' ] ],
-			'links'                   => [ 'callback' => [ 'Links', 'fetchData' ], 'access' => [ 'aioseo_blc_broken_links_page' ] ],
-			'links/bulk'              => [ 'callback' => [ 'Links', 'bulk' ], 'access' => [ 'aioseo_blc_broken_links_page' ] ],
-			'links/deletePost'        => [ 'callback' => [ 'Links', 'deletePost' ], 'access' => [ 'aioseo_blc_broken_links_page' ] ],
-			'links/dismiss'           => [ 'callback' => [ 'Links', 'dismiss' ], 'access' => [ 'aioseo_blc_broken_links_page' ] ],
-			'links/recheck'           => [ 'callback' => [ 'Links', 'recheck' ], 'access' => [ 'aioseo_blc_broken_links_page' ] ],
-			'links/undismiss'         => [ 'callback' => [ 'Links', 'undismiss' ], 'access' => [ 'aioseo_blc_broken_links_page' ] ],
-			'links/unlink'            => [ 'callback' => [ 'Links', 'unlink' ], 'access' => [ 'aioseo_blc_broken_links_page' ] ],
-			'links/update'            => [ 'callback' => [ 'Links', 'update' ], 'access' => [ 'aioseo_blc_broken_links_page' ] ],
-			'links/scan'              => [ 'callback' => [ 'Links', 'getScanPercent' ], 'access' => [ 'aioseo_blc_broken_links_page' ] ],
-			'notifications/dismiss'   => [ 'callback' => [ 'Notifications', 'dismissNotifications' ], 'access' => 'any' ],
-			'objects'                 => [ 'callback' => [ 'PostsTerms', 'searchForObjects' ], 'access' => [ 'aioseo_blc_broken_links_page' ] ],
-			'options'                 => [ 'callback' => [ 'VueSettings', 'saveChanges' ], 'access' => 'aioseo_blc_broken_links_page' ],
-			'plugins/deactivate'      => [ 'callback' => [ 'Plugins', 'deactivatePlugins' ], 'access' => 'install_plugins' ],
-			'plugins/install'         => [ 'callback' => [ 'Plugins', 'installPlugins' ], 'access' => 'install_plugins' ],
-			'settings/toggle-card'    => [ 'callback' => [ 'VueSettings', 'toggleCard' ], 'access' => 'aioseo_blc_broken_links_page' ],
-			'settings/toggle-radio'   => [ 'callback' => [ 'VueSettings', 'toggleRadio' ], 'access' => 'aioseo_blc_broken_links_page' ],
-			'settings/items-per-page' => [ 'callback' => [ 'VueSettings', 'changeItemsPerPage' ], 'access' => 'aioseo_blc_broken_links_page' ]
+		'POST'   => [
+			'broken-links/scan'            => [ 'callback' => [ 'BrokenLinks', 'getScanPercent' ], 'access' => [ 'aioseo_blc_broken_links_page' ] ],
+			'edit-row'                     => [ 'callback' => [ 'EditRow', 'update' ], 'access' => [ 'aioseo_blc_broken_links_page' ] ],
+			'license/activate'             => [ 'callback' => [ 'License', 'activate' ], 'access' => [ 'aioseo_blc_broken_links_page' ] ],
+			'license/deactivate'           => [ 'callback' => [ 'License', 'deactivate' ], 'access' => [ 'aioseo_blc_broken_links_page' ] ],
+			'link-status-table'            => [ 'callback' => [ 'LinkStatusTable', 'fetchData' ], 'access' => [ 'aioseo_blc_broken_links_page' ] ],
+			'link-status-table/bulk'       => [ 'callback' => [ 'LinkStatusTable', 'bulk' ], 'access' => [ 'aioseo_blc_broken_links_page' ] ],
+			'link-status-table/deletePost' => [ 'callback' => [ 'LinkStatusTable', 'deletePost' ], 'access' => [ 'aioseo_blc_broken_links_page' ] ],
+			'link-status-table/dismiss'    => [ 'callback' => [ 'LinkStatusTable', 'dismiss' ], 'access' => [ 'aioseo_blc_broken_links_page' ] ],
+			'link-status-table/recheck'    => [ 'callback' => [ 'LinkStatusTable', 'recheck' ], 'access' => [ 'aioseo_blc_broken_links_page' ] ],
+			'link-status-table/undismiss'  => [ 'callback' => [ 'LinkStatusTable', 'undismiss' ], 'access' => [ 'aioseo_blc_broken_links_page' ] ],
+			'link-status-table/unlink'     => [ 'callback' => [ 'LinkStatusTable', 'unlink' ], 'access' => [ 'aioseo_blc_broken_links_page' ] ],
+			'links-table'                  => [ 'callback' => [ 'LinksTable', 'fetchData' ], 'access' => [ 'aioseo_blc_broken_links_page' ] ],
+			'links-table/bulk'             => [ 'callback' => [ 'LinksTable', 'bulk' ], 'access' => [ 'aioseo_blc_broken_links_page' ] ],
+			'links-table/unlink'           => [ 'callback' => [ 'LinksTable', 'unlink' ], 'access' => [ 'aioseo_blc_broken_links_page' ] ],
+			'link-status-detail'           => [ 'callback' => [ 'LinkStatusDetail', 'getLinkStatusData' ], 'access' => [ 'aioseo_blc_broken_links_page' ] ],
+			'notifications/dismiss'        => [ 'callback' => [ 'Notifications', 'dismissNotifications' ], 'access' => 'any' ],
+			'objects'                      => [ 'callback' => [ 'PostsTerms', 'searchForObjects' ], 'access' => [ 'aioseo_blc_broken_links_page' ] ],
+			'options'                      => [ 'callback' => [ 'VueSettings', 'saveChanges' ], 'access' => 'aioseo_blc_broken_links_page' ],
+			'plugins/deactivate'           => [ 'callback' => [ 'Plugins', 'deactivatePlugins' ], 'access' => 'install_plugins' ],
+			'plugins/install'              => [ 'callback' => [ 'Plugins', 'installPlugins' ], 'access' => 'install_plugins' ],
+			'settings/toggle-card'         => [ 'callback' => [ 'VueSettings', 'toggleCard' ], 'access' => 'aioseo_blc_broken_links_page' ],
+			'settings/toggle-radio'        => [ 'callback' => [ 'VueSettings', 'toggleRadio' ], 'access' => 'aioseo_blc_broken_links_page' ],
+			'settings/items-per-page'      => [ 'callback' => [ 'VueSettings', 'changeItemsPerPage' ], 'access' => 'aioseo_blc_broken_links_page' ]
+		],
+		'DELETE' => [
+			'post' => [ 'callback' => [ 'Post', 'deletePost' ], 'access' => [ 'aioseo_blc_broken_links_page' ] ]
 		]
 		// phpcs:enable WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound
 	];

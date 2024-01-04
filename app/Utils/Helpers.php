@@ -108,8 +108,8 @@ class Helpers {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param  WP_Post $post The post object.
-	 * @return bool          Whether the post is scannable.
+	 * @param  \WP_Post $post The post object.
+	 * @return bool           Whether the post is scannable.
 	 */
 	public function isScannablePost( $post ) {
 		if ( ! is_object( $post ) ) {

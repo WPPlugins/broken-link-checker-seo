@@ -63,7 +63,7 @@ if ( ! function_exists( 'aioseo_blc_php_notice' ) ) {
 
 		<?php
 		// In case this is on plugin activation.
-		if ( isset( $_GET['activate'] ) ) {
+		if ( isset( $_GET['activate'] ) ) { // phpcs:ignore HM.Security.NonceVerification.Recommended
 			unset( $_GET['activate'] );
 		}
 	}
@@ -131,7 +131,7 @@ if ( ! function_exists( 'aioseo_blc_php_notice_deprecated' ) ) {
 
 		<?php
 		// In case this is on plugin activation.
-		if ( isset( $_GET['activate'] ) ) {
+		if ( isset( $_GET['activate'] ) ) { // phpcs:ignore HM.Security.NonceVerification.Recommended
 			unset( $_GET['activate'] );
 		}
 	}
@@ -191,7 +191,7 @@ if ( ! function_exists( 'aioseo_blc_wordpress_notice' ) ) {
 
 		<?php
 		// In case this is on plugin activation.
-		if ( isset( $_GET['activate'] ) ) {
+		if ( isset( $_GET['activate'] ) ) { // phpcs:ignore HM.Security.NonceVerification.Recommended
 			unset( $_GET['activate'] );
 		}
 	}

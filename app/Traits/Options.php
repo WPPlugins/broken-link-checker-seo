@@ -831,10 +831,10 @@ trait Options {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param  string  $name      The name of the option to set.
-	 * @param  array   $arguments Any arguments needed if this was a method called.
-	 * @param  mixed   $value     The value if we are setting an option.
-	 * @return Options            The options object.
+	 * @param  string                                    $name      The name of the option to set.
+	 * @param  array                                     $arguments Any arguments needed if this was a method called.
+	 * @param  mixed                                     $value     The value if we are setting an option.
+	 * @return \AIOSEO\BrokenLinkChecker\Options\Options            The options object.
 	 */
 	private function setSubGroup( $name, $arguments = null, $value = null ) {
 		if ( ! is_null( $arguments ) ) {
@@ -1039,7 +1039,7 @@ trait Options {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @return Options The cloned Options object.
+	 * @return \AIOSEO\BrokenLinkChecker\Options\Options The cloned Options object.
 	 */
 	public function noConflict() {
 		$class          = clone $this;

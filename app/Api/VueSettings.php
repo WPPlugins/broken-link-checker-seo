@@ -19,8 +19,7 @@ class VueSettings {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param  \WP_REST_Request  $request The REST Request
-	 * @return \WP_REST_Response          The response.
+	 * @return \WP_REST_Response The response.
 	 */
 	public static function getOptions() {
 		return new \WP_REST_Response( [

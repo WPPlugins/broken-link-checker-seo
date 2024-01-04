@@ -196,7 +196,10 @@ class Data {
 				continue;
 			}
 
-			$url = $this->parsedUrl['scheme'] . '://' . $this->parsedUrl['host'] . $this->parsedUrl['path'];
+			$url = $this->parsedUrl['scheme'] . '://' . $this->parsedUrl['host'];
+			if ( ! empty( $this->parsedUrl['path'] ) ) {
+				$url .= $this->parsedUrl['path'];
+			}
 
 			// NOTE: We need to check this here before we strip off the "www" part.
 			// Otherwise we will not be able to detect internal links on sites running on "www".
@@ -314,8 +317,8 @@ class Data {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param  bool  $countOnly Whether to return only the count.
-	 * @return array            The posts to scan.
+	 * @param  bool      $countOnly Whether to return only the count.
+	 * @return array|int            The posts to scan or a count.
 	 */
 	public function getPostsToScan( $countOnly = false ) {
 		$postsPerScan        = apply_filters( 'aioseo_blc_links_posts_per_scan', 50 );
@@ -379,7 +382,7 @@ class Data {
 			return 100;
 		}
 
-		return round( 100 - ( ( $this->getPostsToScan( true ) / $this->getTotalScannablePosts() ) * 100 ) );
+		return floor( 100 - ( ( $postsToScan / $totalScannablePosts ) * 100 ) );
 	}
 
 	/**
@@ -455,19 +458,6 @@ class Data {
 			'fon',
 			'otf',
 			'ttf',
-			// Web files
-			'asp',
-			'aspx',
-			'cer',
-			'cfm',
-			'html',
-			'htm',
-			'js',
-			'jsp',
-			'part',
-			'php',
-			'rss',
-			'xhtml',
 			// Presentation files
 			'key',
 			'odp',

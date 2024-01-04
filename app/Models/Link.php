@@ -6,6 +6,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+use AIOSEO\BrokenLinkChecker\Core\Database;
+
 /**
  * The Link DB model class.
  *
@@ -73,11 +75,26 @@ class Link extends Model {
 	}
 
 	/**
+	 * Returns the Links with the given Link Status ID.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @param  int   $linkStatusId The Link Status ID.
+	 * @return array               The Links.
+	 */
+	public static function getByLinkStatusId( $linkStatusId ) {
+		return aioseoBrokenLinkChecker()->core->db->start( 'aioseo_blc_links' )
+			->where( 'blc_link_status_id', $linkStatusId )
+			->run()
+			->models( 'AIOSEO\\BrokenLinkChecker\\Models\\Link' );
+	}
+
+	/**
 	 * Deletes all Links for the given post.
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param  int  $linkId The Link ID.
+	 * @param  int  $postId The post ID.
 	 * @return void
 	 */
 	public static function deleteLinks( $postId ) {
@@ -174,62 +191,53 @@ class Link extends Model {
 
 	/**
 	 * Returns link row results based on the given arguments.
-	 * This is basically a wrapper/query builder that we use to fetch all the data we need for the Broken Links Report.
 	 *
-	 * @since 1.0.0
+	 * @since 1.1.0
 	 *
-	 * @param  string $filter      The active filter.
 	 * @param  int    $limit       The limit.
 	 * @param  int    $offset      The offset.
 	 * @param  string $whereClause The WHERE clause.
 	 * @return array               List of Link instances.
 	 */
-	public static function rowQuery( $filter = 'all', $limit = 20, $offset = 0, $whereClause = '' ) {
-		$query = self::baseQuery( $filter );
+	public static function rowQuery( $linkStatusId, $limit = 5, $offset = 0, $whereClause = '' ) {
+		$linkRows = self::baseQuery( $linkStatusId, $whereClause )
+			->select( 'al.id, al.post_id, al.external, al.anchor, al.phrase' )
+			->limit( $limit, $offset )
+			->run()
+			->result();
 
-		if ( ! empty( $whereClause ) ) {
-			$query->whereRaw( $whereClause );
+		if ( empty( $linkRows ) ) {
+			return [];
 		}
 
-		$query->orderBy( 'al.id DESC' )
-			->limit( $limit, $offset );
-
-		$rows = $query->run()->result();
-		if ( empty( $rows ) ) {
-			return $rows;
-		}
-
-		$rows = array_map( function( $row ) {
-			$row->context = [
-				'permalink' => get_permalink( $row->post_id ),
-				'postTitle' => aioseoBrokenLinkChecker()->helpers->getPostTitle( $row->post_id ),
-				'editLink'  => get_edit_post_link( $row->post_id, '' )
+		$rowsWithData = [];
+		foreach ( $linkRows as $linkRow ) {
+			$linkRow->context = [
+				'permalink' => get_permalink( $linkRow->post_id ),
+				'postTitle' => aioseoBrokenLinkChecker()->helpers->getPostTitle( $linkRow->post_id ),
+				'editLink'  => get_edit_post_link( $linkRow->post_id, '' )
 			];
 
-			return $row;
-		}, $rows );
+			$rowsWithData[] = $linkRow;
+		}
 
-		return $rows;
+		return $rowsWithData;
 	}
 
 	/**
 	 * Returns link row count based on the given arguments.
-	 * This is basically a wrapper/query builder that we use to fetch all the counts we need for the Broken Links Report.
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param  string $filter      The active filter.
-	 * @param  string $whereClause The WHERE clause.
-	 * @return int                 The row count.
+	 * @param  int    $linkStatusId The link status ID.
+	 * @param  string $whereClause  The WHERE clause.
+	 * @return int                  The row count.
 	 */
-	public static function rowCountQuery( $filter = 'all', $whereClause = '' ) {
-		$query = self::baseQuery( $filter );
+	public static function rowQueryCount( $linkStatusId, $whereClause = '' ) {
+		$query = self::baseQuery( $linkStatusId, $whereClause )
+			->count();
 
-		if ( ! empty( $whereClause ) ) {
-			$query->whereRaw( $whereClause );
-		}
-
-		return $query->count();
+		return $query;
 	}
 
 	/**
@@ -237,54 +245,55 @@ class Link extends Model {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param  string   $filter The active filter.
-	 * @return Database
+	 * @param  int      $linkStatusId The link status ID.
+	 * @param  string   $whereClause  The WHERE clause.
+	 * @return Database               The query.
 	 */
-	private static function baseQuery( $filter = 'all' ) {
-		$includedPostTypes    = aioseoBrokenLinkChecker()->helpers->getIncludedPostTypes();
-		$includedPostStatuses = aioseoBrokenLinkChecker()->helpers->getIncludedPostStatuses();
-		$excludedPostIds      = aioseoBrokenLinkChecker()->helpers->getExcludedPostIds();
-
+	public static function baseQuery( $linkStatusId, $whereClause = '' ) {
 		$query = aioseoBrokenLinkChecker()->core->db->start( 'aioseo_blc_links as al' )
-			->select( 'al.id as linkId, al.post_id, al.url, al.external, al.anchor, al.blc_link_status_id as linkStatusId, als.*' )
-			->join( 'aioseo_blc_link_status as als', 'al.blc_link_status_id = als.id' )
-			->join( 'posts as p', 'al.post_id = p.ID' );
+			->join( 'posts as p', 'p.ID = al.post_id', 'RIGHT' )
+			->where( 'al.blc_link_status_id', $linkStatusId );
 
-		if ( ! empty( $includedPostStatuses ) ) {
-			$includedPostStatuses = aioseoBrokenLinkChecker()->helpers->implodeWhereIn( $includedPostStatuses, true );
-			$query->whereRaw( "p.post_status IN ( $includedPostStatuses )" );
-		}
-
-		if ( ! empty( $includedPostTypes ) ) {
-			$includedPostTypes = aioseoBrokenLinkChecker()->helpers->implodeWhereIn( $includedPostTypes, true );
-			$query->whereRaw( "p.post_type IN ( $includedPostTypes )" );
-		}
-
-		if ( ! empty( $excludedPostIds ) ) {
-			$excludedPostIds = aioseoBrokenLinkChecker()->helpers->implodeWhereIn( $excludedPostIds, true );
-			$query->whereRaw( "p.ID NOT IN ( $excludedPostIds )" );
-		}
-
-		if ( ! empty( $filter ) ) {
-			switch ( $filter ) {
-				case 'broken':
-					$query = $query->where( 'als.broken', true );
-					$query = $query->where( 'als.dismissed', false );
-					break;
-				case 'redirects':
-					$query = $query->where( 'als.redirect_count >', 0 );
-					$query = $query->where( 'als.dismissed', false );
-					break;
-				case 'dismissed':
-					$query = $query->where( 'als.dismissed', true );
-					break;
-				case 'all':
-				default:
-					$query = $query->where( 'als.dismissed', false );
-					break;
-			}
+		if ( ! empty( $whereClause ) ) {
+			$query->whereRaw( $whereClause );
 		}
 
 		return $query;
+	}
+
+	/**
+	 * Get a WHERE clause for the Broken Links report search term.
+	 *
+	 * @since   1.0.0
+	 * @version 1.1.0 Moved from Vue.php to Link model.
+	 *
+	 * @param  string $searchTerm The search term.
+	 * @return string             The search where clause.
+	 */
+	public static function getLinkWhereClause( $searchTerm ) {
+		if ( ! $searchTerm || 'null' === $searchTerm ) {
+			return '';
+		}
+
+		$searchTerm = esc_sql( $searchTerm );
+		if ( ! $searchTerm ) {
+			return '';
+		}
+
+		$where = '';
+		if ( intval( $searchTerm ) ) {
+			$where .= '
+				p.ID = ' . (int) $searchTerm . ' OR
+			';
+		}
+
+		$where .= "
+			al.url LIKE '%" . $searchTerm . "%' OR
+			al.anchor LIKE '%" . $searchTerm . "%' OR
+			p.post_title LIKE '%" . $searchTerm . "%' OR
+			p.post_name LIKE '%" . $searchTerm . "%'
+		";
+
+		return "( $where )";
 	}
 }

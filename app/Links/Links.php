@@ -24,6 +24,26 @@ class Links {
 	private $scanActionName = 'aioseo_blc_links_scan';
 
 	/**
+	 * Data class instance.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @var Data
+	 */
+	public $data = null;
+
+	/**
+	 * Holds the IDs of posts that need to be rescanned.
+	 * We have to rescan these on shutdown instead of through the "save_post" hook since that hook is triggered right after a post is updated.
+	 * That in turn can cause subsequent link updatss/deletions during REST API requests to fail because all links are deleted in the callback.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @var array
+	 */
+	public $postsToRescan = [];
+
+	/**
 	 * Class constructor.
 	 *
 	 * @since 1.0.0
@@ -33,6 +53,7 @@ class Links {
 
 		add_action( $this->scanActionName, [ $this, 'scanPosts' ], 11, 1 );
 		add_action( 'save_post', [ $this, 'scanPost' ], 21, 1 );
+		add_action( 'shutdown', [ $this, 'rescanPosts' ] );
 
 		if ( ! is_admin() ) {
 			return;
@@ -73,7 +94,7 @@ class Links {
 
 		if ( empty( $postsToScan ) ) {
 			if ( $scheduleNewAction ) {
-				aioseoBrokenLinkChecker()->actionScheduler->scheduleSingle( $this->scanActionName, 15 * MINUTE_IN_SECONDS, [], true );
+				aioseoBrokenLinkChecker()->actionScheduler->scheduleSingle( $this->scanActionName, 15 * MINUTE_IN_SECONDS );
 			}
 
 			return;
@@ -92,7 +113,7 @@ class Links {
 		}
 
 		if ( $scheduleNewAction ) {
-			aioseoBrokenLinkChecker()->actionScheduler->scheduleSingle( $this->scanActionName, MINUTE_IN_SECONDS, [], true );
+			aioseoBrokenLinkChecker()->actionScheduler->scheduleSingle( $this->scanActionName, MINUTE_IN_SECONDS );
 		}
 	}
 
@@ -105,6 +126,11 @@ class Links {
 	 * @return void
 	 */
 	public function scanPost( $post ) {
+		if ( doing_action( 'save_post' ) && ! empty( $this->postsToRescan ) ) {
+			// If posts need to be reindexed manually, bail.
+			return;
+		}
+
 		if ( ! is_object( $post ) ) {
 			$post = get_post( $post );
 		}
@@ -120,5 +146,20 @@ class Links {
 		$aioseoPost->save();
 	}
 
-	// TODO: Add support for a Link Status percentage circle.
+	/**
+	 * Reindexes posts on shutdown.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @return void
+	 */
+	public function rescanPosts() {
+		if ( empty( $this->postsToRescan ) ) {
+			return;
+		}
+
+		foreach ( $this->postsToRescan as $postId ) {
+			$this->scanPost( $postId );
+		}
+	}
 }

@@ -145,6 +145,15 @@ class Database {
 	private $union = [];
 
 	/**
+	 * The JOIN clause for the SQL query.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @var array
+	 */
+	private $join = [];
+
+	/**
 	 * Determines whether the select statement should be distinct.
 	 *
 	 * @since 1.0.0
@@ -247,6 +256,22 @@ class Database {
 	 * @var integer
 	 */
 	const ESCAPE_QUOTE = 8;
+
+	/**
+	 * List of model class instances.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @var array
+	 */
+	private $models = [];
+
+	/**
+	 * The last query that ran, stringified.
+	 *
+	 * @since 1.1.0
+	 */
+	public $lastQuery = '';
 
 	/**
 	 * Prepares the database class for use.
@@ -538,6 +563,8 @@ class Database {
 
 		$this->query = str_replace( '%%d = %%d', '%d = %d', str_replace( '%', '%%', implode( "\n", $clauses ) ) );
 
+		$this->lastQuery = $this->query;
+
 		return $this->query;
 	}
 
@@ -656,7 +683,6 @@ class Database {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param string    A string to add to the select clause.
 	 * @return Database Returns the Database class which can be method chained for more query building.
 	 */
 	public function select() {
@@ -675,7 +701,6 @@ class Database {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param mixed     A string or array to add to the where clause.
 	 * @return Database Returns the Database class which can be method chained for more query building.
 	 */
 	public function where() {
@@ -714,7 +739,6 @@ class Database {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param mixed     A string or array to add to the where clause.
 	 * @return Database Returns the Database class which can be method chained for more query building.
 	 */
 	public function whereRaw() {
@@ -733,7 +757,6 @@ class Database {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param mixed     A string or array to add to the where clause.
 	 * @return Database Returns the Database class which can be method chained for more query building.
 	 */
 	public function whereOr() {
@@ -769,7 +792,6 @@ class Database {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param mixed     A string or array to add to the where clause.
 	 * @return Database Returns the Database class which can be method chained for more query building.
 	 */
 	public function whereIn() {
@@ -806,7 +828,6 @@ class Database {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param mixed     A string or array to add to the where clause.
 	 * @return Database Returns the Database class which can be method chained for more query building.
 	 */
 	public function whereNotIn() {
@@ -873,9 +894,9 @@ class Database {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @var $query       Database|string   The query (Database object or query string) to be joined with.
-	 * @var $distinct    boolean           Set whether this union should be distinct or not.
-	 * @return Database                    Returns the Database class which can be method chained for more query building.
+	 * @param  Database|string $query    The query (Database object or query string) to be joined with.
+	 * @param  Bool            $distinct Set whether this union should be distinct or not.
+	 * @return Database                  Returns the Database class which can be method chained for more query building.
 	 */
 	public function union( $query, $distinct = true ) {
 		$this->union[] = [ $query, $distinct ];
@@ -888,7 +909,6 @@ class Database {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param string    A string to add to the group by clause.
 	 * @return Database Returns the Database class which can be method chained for more query building.
 	 */
 	public function groupBy() {
@@ -908,7 +928,6 @@ class Database {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param string    A string to add to the order by clause.
 	 * @return Database Returns the Database class which can be method chained for more query building.
 	 */
 	public function orderBy() {
@@ -979,7 +998,7 @@ class Database {
 			} elseif ( is_array( $value ) ) {
 				throw new \Exception( 'Cannot save an unserialized array in the database. Data passed was: ' . wp_json_encode( $value ) );
 			} elseif ( is_object( $value ) ) {
-				throw new \Exception( 'Cannot save an unserialized object in the database. Data passed was: ' . $value );
+				throw new \Exception( 'Cannot save an unserialized object in the database. Data passed was: ' . esc_html( $value ) );
 			} else {
 				$preparedSet[] = sprintf( "`$field` = %s", $this->escape( $value, $this->getEscapeOptions() | self::ESCAPE_QUOTE ) );
 			}
@@ -1046,10 +1065,10 @@ class Database {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param  boolean           $reset  Whether or not to reset the results/query.
-	 * @param  string            $return Determine which method to call on the $wpdb object
-	 * @param  array             $params Optional extra parameters to pass to the db method call
-	 * @return array|object|null         Database query results.
+	 * @param  boolean  $reset  Whether to reset the results/query.
+	 * @param  string   $return Determine which method to call on the $wpdb object
+	 * @param  array    $params Optional extra parameters to pass to the db method call
+	 * @return Database         Database query results.
 	 */
 	public function run( $reset = true, $return = 'results', $params = [] ) { // phpcs:ignore VariableAnalysis.CodeAnalysis.VariableAnalysis.UnusedVariable
 		if ( ! in_array( $return, [ 'results', 'col', 'var' ], true ) ) {
@@ -1102,7 +1121,7 @@ class Database {
 	 * @since 1.0.0
 	 *
 	 * @param  string $countColumn The column to count with. Defaults to '*' all.
-	 * @return void                The count total.
+	 * @return int                 The count total.
 	 */
 	public function count( $countColumn = '*' ) {
 		$usingGroup = ! empty( $this->group );
@@ -1143,9 +1162,9 @@ class Database {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param string  $class The class to call.
-	 * @param string  $id    The id of the index to use.
-	 * @param string  $index The index if necessary.
+	 * @param  string $class  The class to call.
+	 * @param  string $id     The id of the index to use.
+	 * @param  bool $toJson Whether to convert to json.
 	 * @return array         An array of class models.
 	 */
 	public function models( $class, $id = null, $toJson = false ) {
@@ -1257,6 +1276,8 @@ class Database {
 	 * @return mixed       Could be an array or object depending on the result set.
 	 */
 	public function execute( $sql, $results = false ) {
+		$this->lastQuery = $sql;
+
 		if ( $results ) {
 			$this->result = $this->db->get_results( $sql );
 
@@ -1355,8 +1376,8 @@ class Database {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param unknown_type   $values This could be anything, but if used properly its usually a string or an array.
-	 * @return array|unknown         If the preparation is correct it will return an array of arguments.
+	 * @param  mixed $values This could be anything, but if used properly its usually a string or an array.
+	 * @return array         If the preparation is correct it will return an array of arguments.
 	 */
 	private function prepArgs( $values ) {
 		$values = (array) $values;

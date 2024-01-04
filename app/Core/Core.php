@@ -16,6 +16,69 @@ use AIOSEO\BrokenLinkChecker\Utils;
  */
 class Core {
 	/**
+	 * DB class instance.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @var Database
+	 */
+	public $db = null;
+
+	/**
+	 * Filesystem class instance.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @var Filesystem
+	 */
+	public $fs = null;
+
+	/**
+	 * Assets class instance.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @var Assets
+	 */
+	public $assets = null;
+
+	/**
+	 * Cache class instance.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @var Cache
+	 */
+	public $cache = null;
+
+	/**
+	 * NetworkCache class instance.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @var NetworkCache
+	 */
+	public $networkCache = null;
+
+	/**
+	 * Options Cache class instance.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @var \AIOSEO\BrokenLinkChecker\Options\Cache
+	 */
+	public $optionsCache = null;
+
+	/**
+	 * Uninstall class instance.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @var Uninstall
+	 */
+	public $uninstall = null;
+
+	/**
 	 * Class constructor.
 	 *
 	 * @since 1.0.0

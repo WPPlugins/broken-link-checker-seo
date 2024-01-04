@@ -36,6 +36,15 @@ class Access {
 	];
 
 	/**
+	 * Whether or not we are updating roles.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @var bool
+	 */
+	private $isUpdatingRoles = false;
+
+	/**
 	 * Adds capabilities into WordPress for the current user.
 	 *
 	 * @since 1.0.0

@@ -17,6 +17,33 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class Main {
 	/**
+	 * Paragraph class.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @var Paragraph
+	 */
+	public $paragraph = null;
+
+	/**
+	 * Links class.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @var Links\Links
+	 */
+	public $links = null;
+
+	/**
+	 * LinkStatus class.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @var LinkStatus\LinkStatus
+	 */
+	public $linkStatus = null;
+
+	/**
 	 * Class constructor.
 	 *
 	 * @since 1.0.0
@@ -101,7 +128,7 @@ class Main {
 			$oldLinkTag = aioseoBrokenLinkChecker()->helpers->escapeRegex( $linkTag );
 			$newLinkTag = aioseoBrokenLinkChecker()->helpers->escapeRegexReplacement( $newLinkTag );
 
-			$postContent = preg_replace( "/${oldLinkTag}/i", $newLinkTag, $postContent );
+			$postContent = preg_replace( "/{$oldLinkTag}/i", $newLinkTag, $postContent );
 		}
 
 		return $postContent;
@@ -112,7 +139,7 @@ class Main {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param  string $image         The HTML tag.
+	 * @param  string $linkTag       The HTML tag.
 	 * @param  string $attributeName The attribute name.
 	 * @param  string $value         The attribute value.
 	 * @return array                 The modified attributes.

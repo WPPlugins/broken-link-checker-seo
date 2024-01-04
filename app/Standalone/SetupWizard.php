@@ -44,7 +44,7 @@ class SetupWizard {
 		// If we are redirecting, clear the transient so it just happens once.
 		aioseoBrokenLinkChecker()->core->cache->delete( 'activation_redirect' );
 
-		if ( isset( $_GET['activate-multi'] ) || is_network_admin() ) {
+		if ( isset( $_GET['activate-multi'] ) || is_network_admin() ) { // phpcs:ignore HM.Security.NonceVerification.Recommended
 			return;
 		}
 
@@ -92,13 +92,15 @@ class SetupWizard {
 			return;
 		}
 
+		// phpcs:disable HM.Security.ValidatedSanitizedInput.InputNotSanitized, HM.Security.NonceVerification.Recommended
 		if (
 			! isset( $_GET['page'] ) ||
-			'broken-link-checker-setup-wizard' !== wp_unslash( $_GET['page'] ) || // phpcs:ignore HM.Security.ValidatedSanitizedInput.InputNotSanitized
+			'broken-link-checker-setup-wizard' !== wp_unslash( $_GET['page'] ) ||
 			! current_user_can( 'aioseo_blc_setup_wizard_page' )
 		) {
 			return;
 		}
+		// phpcs:enable
 
 		set_current_screen();
 
@@ -164,9 +166,6 @@ class SetupWizard {
 				echo sprintf( esc_html__( '%1$s &rsaquo; Setup Wizard', 'aioseo-broken-link-checker' ), esc_html( AIOSEO_BROKEN_LINK_CHECKER_PLUGIN_NAME ) );
 			?>
 			</title>
-			<?php do_action( 'admin_print_scripts' ); ?>
-			<?php do_action( 'admin_print_styles' ); ?>
-			<?php do_action( 'admin_head' ); ?>
 		</head>
 		<body class="aioseo-blc-setup-wizard">
 		<?php

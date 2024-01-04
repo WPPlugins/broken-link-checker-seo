@@ -1,6 +1,7 @@
 <?php
 namespace AIOSEO\BrokenLinkChecker {
 	// Exit if accessed directly.
+
 	if ( ! defined( 'ABSPATH' ) ) {
 		exit;
 	}
@@ -16,9 +17,9 @@ namespace AIOSEO\BrokenLinkChecker {
 		 *
 		 * @since 1.0.0
 		 *
-		 * @var AIOSEO\BrokenLinkChecker\BrokenLinkChecker
+		 * @var BrokenLinkChecker
 		 */
-		private static $instance;
+		private static $instance = null;
 
 		/**
 		 * Plugin version for enqueueing, etc.
@@ -38,6 +39,132 @@ namespace AIOSEO\BrokenLinkChecker {
 		 * @var bool
 		 */
 		public $isDev = false;
+
+		/**
+		 * Core class instance.
+		 *
+		 * @since 1.0.0
+		 *
+		 * @var Core\Core
+		 */
+		public $core = null;
+
+		/**
+		 * InternalOptions class instance.
+		 *
+		 * @since 1.0.0
+		 *
+		 * @var Options\InternalOptions
+		 */
+		public $internalOptions = null;
+
+		/**
+		 * Pre updates class instance.
+		 *
+		 * @since 1.0.0
+		 *
+		 * @var Main\PreUpdates
+		 */
+		public $preUpdates = null;
+
+		/**
+		 * Helpers class instance.
+		 *
+		 * @since 1.0.0
+		 *
+		 * @var Utils\Helpers
+		 */
+		public $helpers = null;
+
+		/**
+		 * Options class instance.
+		 *
+		 * @since 1.0.0
+		 *
+		 * @var Options\Options
+		 */
+		public $options = null;
+
+		/**
+		 * Updates class instance.
+		 *
+		 * @since 1.0.0
+		 *
+		 * @var Main\Updates
+		 */
+		public $updates = null;
+
+		/**
+		 * Action scheduler class.
+		 *
+		 * @since 1.0.0
+		 *
+		 * @var Utils\ActionScheduler
+		 */
+		public $actionScheduler = null;
+
+		/**
+		 * License class.
+		 *
+		 * @since 1.0.0
+		 *
+		 * @var Admin\License
+		 */
+		public $license = null;
+
+		/**
+		 * Access class.
+		 *
+		 * @since 1.0.0
+		 *
+		 * @var Utils\Access
+		 */
+		public $access = null;
+
+		/**
+		 * Main class instance.
+		 *
+		 * @since 1.0.0
+		 *
+		 * @var Main\Main
+		 */
+		public $main = null;
+
+		/**
+		 * API class instance.
+		 *
+		 * @since 1.0.0
+		 *
+		 * @var Api\Api
+		 */
+		public $api = null;
+
+		/**
+		 * Standalone class instance.
+		 *
+		 * @since 1.0.0
+		 *
+		 * @var Standalone\Standalone
+		 */
+		public $standalone = null;
+
+		/**
+		 * Notifications class instance.
+		 *
+		 * @since 1.0.0
+		 *
+		 * @var Admin\Notifications
+		 */
+		public $notifications = null;
+
+		/**
+		 * VueSettings class instance.
+		 *
+		 * @since 1.1.0
+		 *
+		 * @var Utils\VueSettings
+		 */
+		public $vueSettings = null;
 
 		/**
 		 * The main BrokenLinkChecker Instance.
@@ -220,7 +347,7 @@ namespace {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @return AIOSEO\Plugin\AIOSEO The instance.
+	 * @return AIOSEO\BrokenLinkChecker\BrokenLinkChecker The instance.
 	 */
 	function aioseoBrokenLinkChecker() {
 		return AIOSEO\BrokenLinkChecker\BrokenLinkChecker::instance();

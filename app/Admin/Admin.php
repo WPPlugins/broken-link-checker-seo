@@ -43,6 +43,15 @@ class Admin {
 	];
 
 	/**
+	 * The plugin basename.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @var string
+	 */
+	public $plugin = '';
+
+	/**
 	 * Class constructor.
 	 *
 	 * @since 1.0.0
@@ -58,6 +67,8 @@ class Admin {
 
 		add_filter( 'plugin_row_meta', [ $this, 'registerRowMeta' ], 10, 2 );
 		add_filter( 'plugin_action_links_' . AIOSEO_BROKEN_LINK_CHECKER_PLUGIN_BASENAME, [ $this, 'registerActionLinks' ], 10, 2 );
+
+		add_action( 'admin_footer', [ $this, 'addAioseoModalPortal' ] );
 	}
 
 	/**
@@ -92,7 +103,6 @@ class Admin {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param  string $slug which slug to use.
 	 * @return void
 	 */
 	public function registerMenu() {
@@ -338,5 +348,18 @@ class Admin {
 		}
 
 		return $actions;
+	}
+
+	/**
+	 * Add the div for the modal portal.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @return void
+	 */
+	public function addAioseoModalPortal() {
+		if ( ! function_exists( 'aioseo' ) ) {
+			echo '<div id="aioseo-modal-portal"></div>';
+		}
 	}
 }

@@ -58,6 +58,42 @@ class Assets {
 	private $noModuleTag = [];
 
 	/**
+	 * Core class instance.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @var Core
+	 */
+	public $core = null;
+
+	/**
+	 * The plugin version.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @var int
+	 */
+	public $version = 0;
+
+	/**
+	 * The domain.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @var string
+	 */
+	public $domain = '';
+
+	/**
+	 * The port.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @var int
+	 */
+	public $port = 0;
+
+	/**
 	 * Class constructor.
 	 *
 	 * @since 1.0.0

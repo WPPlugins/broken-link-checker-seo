@@ -177,10 +177,10 @@ trait Wp {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param  int          $postId The post ID.
-	 * @return WP_Post|null         The post object.
+	 * @param  int|null      $postId The post ID.
+	 * @return \WP_Post|null         The post object.
 	 */
-	public function getPost( $postId = false ) {
+	public function getPost( $postId = null ) {
 		$postId = is_a( $postId, 'WP_Post' ) ? $postId->ID : $postId;
 
 		if ( $this->isWooCommerceShopPage( $postId ) ) {
@@ -262,9 +262,9 @@ trait Wp {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param  WP_Post $post                The Post object to check.
-	 * @param  array   $allowedPostStatuses Allowed post statuses.
-	 * @return bool                         True if valid, false if not.
+	 * @param  \WP_Post $post                The Post object to check.
+	 * @param  array    $allowedPostStatuses Allowed post statuses.
+	 * @return bool                          True if valid, false if not.
 	 */
 	public function isValidPost( $post, $allowedPostStatuses = [ 'publish' ] ) {
 		if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
@@ -380,15 +380,9 @@ trait Wp {
 		}
 
 		$installLink = ! empty( $installer->pluginLinks[ $name ] ) ? $installer->pluginLinks[ $name ] : null;
-
 		// Check if this is an addon and if we have a download link.
 		if ( empty( $installLink ) ) {
-			$downloadUrl = aioseoBrokenLinkChecker()->addons->getDownloadUrl( $name );
-			if ( empty( $downloadUrl ) ) {
-				return false;
-			}
-
-			$installLink = $downloadUrl;
+			return false;
 		}
 
 		$installer->install( $installLink );

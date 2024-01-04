@@ -35,9 +35,9 @@ class Paragraph {
 		for ( $i = 0; $i < count( $phrases ); $i++ ) {
 			$escapedPhrase = aioseoBrokenLinkChecker()->helpers->escapeRegex( $phrase );
 			if (
-				! preg_match( "/${escapedPhrase}/i", $phrases[ $i ] ) &&
+				! preg_match( "/{$escapedPhrase}/i", $phrases[ $i ] ) &&
 				// Do another check and include the delimiter.
-				( ! isset( $phrases[ $i + 1 ] ) || 1 < str_word_count( $phrases[ $i + 1 ] ) || ! preg_match( "/${escapedPhrase}/i", $phrases[ $i ] . $phrases[ $i + 1 ] ) )
+				( ! isset( $phrases[ $i + 1 ] ) || 1 < str_word_count( $phrases[ $i + 1 ] ) || ! preg_match( "/{$escapedPhrase}/i", $phrases[ $i ] . $phrases[ $i + 1 ] ) )
 			) {
 				continue;
 			}
@@ -144,12 +144,12 @@ class Paragraph {
 		$lastWord  = aioseoBrokenLinkChecker()->helpers->escapeRegex( $words[ count( $words ) - 1 ] );
 
 		// We must check if the first/last word isn't part of the anchor. Otherwise we'll mess up the pattern below by including the word twice.
-		$firstWord = ! preg_match( "/^${firstWord}/i", $anchor ) ? $firstWord : '';
-		$lastWord  = ! preg_match( "/${lastWord}$/i", $anchor ) ? $lastWord : '';
+		$firstWord = ! preg_match( "/^{$firstWord}/i", $anchor ) ? $firstWord : '';
+		$lastWord  = ! preg_match( "/{$lastWord}$/i", $anchor ) ? $lastWord : '';
 		$anchor    = aioseoBrokenLinkChecker()->helpers->escapeRegex( $anchor );
 		$pattern   = $isSuggestion
-			? "/${firstWord}.*${anchor}.*${lastWord}/i"
-			: "/${firstWord}.*<a[^<>]*>.*${anchor}.*<\/a>.*${lastWord}/i";
+			? "/{$firstWord}.*{$anchor}.*{$lastWord}/i"
+			: "/{$firstWord}.*<a[^<>]*>.*{$anchor}.*<\/a>.*{$lastWord}/i";
 
 		preg_match( $pattern, $postContent, $match );
 		if ( ! isset( $match[0] ) ) {
@@ -166,7 +166,7 @@ class Paragraph {
 		}
 
 		$trailingTags = '';
-		preg_match( "/${escapedParagraphWithInnerHtml}[.?!]?(<\/[a-z]*>)?/i", $postContent, $match );
+		preg_match( "/{$escapedParagraphWithInnerHtml}[.?!]?(<\/[a-z]*>)?/i", $postContent, $match );
 		if ( ! empty( $match[0] ) ) {
 			$trailingTags = preg_replace( "/$escapedParagraphWithInnerHtml/", '', $match[0] );
 		}

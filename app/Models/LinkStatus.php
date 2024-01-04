@@ -6,6 +6,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+use AIOSEO\BrokenLinkChecker\Core\Database;
+
 /**
  * The LinkStatus DB model class.
  *
@@ -76,6 +78,21 @@ class LinkStatus extends Model {
 	}
 
 	/**
+	 * Returns a list of Link Status rows with the given IDs.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @param  array $linkStatusIds List of Link Status IDs.
+	 * @return array                List of Link Status instances.
+	 */
+	public static function getByIds( $linkStatusIds ) {
+		return aioseoBrokenLinkChecker()->core->db->start( 'aioseo_blc_link_status' )
+			->whereIn( 'id', $linkStatusIds )
+			->run()
+			->models( 'AIOSEO\\BrokenLinkChecker\\Models\\LinkStatus' );
+	}
+
+	/**
 	 * Returns the Link Status with the given URL.
 	 *
 	 * @since 1.0.0
@@ -92,5 +109,132 @@ class LinkStatus extends Model {
 			->model( 'AIOSEO\\BrokenLinkChecker\\Models\\LinkStatus' );
 
 		return $linkStatus;
+	}
+
+	/**
+	 * Returns link status row results based on the given arguments.
+	 * This is basically a wrapper/query builder that we use to fetch all the data we need for the Broken Links Report.
+	 *
+	 * @since   1.0.0
+	 * @version 1.1.0 Moved from Links model to Link Status model.
+	 *
+	 * @param  string $filter      The active filter.
+	 * @param  int    $limit       The limit.
+	 * @param  int    $offset      The offset.
+	 * @param  string $whereClause The WHERE clause.
+	 * @param  string $orderBy     The order by.
+	 * @param  string $orderDir    The order direction.
+	 * @return array               List of Link Status rows with related Link rows embedded.
+	 */
+	public static function rowQuery( $filter = 'all', $limit = 20, $offset = 0, $whereClause = '', $orderBy = '', $orderDir = 'DESC' ) {
+		$query = self::baseQuery( $filter, $whereClause )
+			->select( 'als.*' )
+			->limit( $limit, $offset );
+
+		if ( $orderBy && $orderDir ) {
+			$query->orderBy( "$orderBy $orderDir" );
+		} else {
+			$query->orderBy( 'als.id DESC' );
+		}
+
+		$linkStatusRows = $query->run()
+			->result();
+
+		if ( empty( $linkStatusRows ) ) {
+			return [];
+		}
+
+		$rowsWithData = [];
+		foreach ( $linkStatusRows as $linkStatusRow ) {
+			$linkStatusRow->totalLinks = Link::rowQueryCount( $linkStatusRow->id );
+			if ( $linkStatusRow->totalLinks > 1 ) {
+				$rowsWithData[] = $linkStatusRow;
+				continue;
+			}
+
+			// If this link status has just one link, then we'll get it here.
+			// Otherwise we'll get them when the links table loads.
+			$linkRows            = Link::rowQuery( $linkStatusRow->id, 1 );
+			$linkStatusRow->link = reset( $linkRows );
+			$rowsWithData[]      = $linkStatusRow;
+		}
+
+		return $rowsWithData;
+	}
+
+	/**
+	 * Returns link status row count based on the given arguments.
+	 * This is basically a wrapper/query builder that we use to fetch all the counts we need for the Broken Links Report.
+	 *
+	 * @since   1.0.0
+	 * @version 1.1.0 Moved from Links model to Link Status model.
+	 *
+	 * @param  string $filter      The active filter.
+	 * @param  string $whereClause The WHERE clause.
+	 * @return int                 The row count.
+	 */
+	public static function rowCountQuery( $filter = 'all', $whereClause = '' ) {
+		$query = self::baseQuery( $filter, $whereClause );
+
+		return $query->count();
+	}
+
+	/**
+	 * Returns the base query for the rowQuery() and rowCountQuery() methods.
+	 *
+	 * @since   1.0.0
+	 * @version 1.1.0 Moved from Links model to Link Status model.
+	 *
+	 * @param  string   $filter      The active filter.
+	 * @param  string   $whereClause The WHERE clause.
+	 * @return Database              The query.
+	 */
+	private static function baseQuery( $filter = 'all', $whereClause = '' ) {
+		$includedPostTypes    = aioseoBrokenLinkChecker()->helpers->getIncludedPostTypes();
+		$includedPostStatuses = aioseoBrokenLinkChecker()->helpers->getIncludedPostStatuses();
+		$excludedPostIds      = aioseoBrokenLinkChecker()->helpers->getExcludedPostIds();
+
+		$query = aioseoBrokenLinkChecker()->core->db->start( 'aioseo_blc_link_status as als' )
+			->join( 'aioseo_blc_links as al', 'als.id = al.blc_link_status_id' )
+			->join( 'posts as p', 'al.post_id = p.ID', 'RIGHT' )
+			->groupBy( 'al.url' );
+
+		if ( ! empty( $whereClause ) ) {
+			$query->whereRaw( $whereClause );
+		}
+
+		if ( ! empty( $includedPostStatuses ) ) {
+			$query->whereIn( 'p.post_status', $includedPostStatuses );
+		}
+
+		if ( ! empty( $includedPostTypes ) ) {
+			$query->whereIn( 'p.post_type', $includedPostTypes );
+		}
+
+		if ( ! empty( $excludedPostIds ) ) {
+			$query->whereNotIn( 'p.ID', $excludedPostIds );
+		}
+
+		if ( ! empty( $filter ) ) {
+			switch ( $filter ) {
+				case 'broken':
+					$query->where( 'als.broken', true );
+					$query->where( 'als.dismissed', false );
+					break;
+				case 'redirects':
+					$query->where( 'als.redirect_count >', 0 );
+					$query->where( 'als.dismissed', false );
+					break;
+				case 'dismissed':
+					$query->where( 'als.dismissed', true );
+					break;
+				case 'all':
+				default:
+					$query->where( 'als.dismissed', false );
+					break;
+			}
+		}
+
+		return $query;
 	}
 }

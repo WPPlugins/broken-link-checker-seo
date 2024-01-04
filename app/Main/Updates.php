@@ -43,7 +43,7 @@ class Updates {
 			aioseoBrokenLinkChecker()->internalOptions->internal->minimumLinkScanDate = date( 'Y-m-d H:i:s', time() );
 		}
 
-		if ( version_compare( $lastActiveVersion, '{next}', '<' ) ) {
+		if ( version_compare( $lastActiveVersion, '4.4.2', '<' ) ) {
 			$this->dropInvalidLinks();
 		}
 	}
@@ -189,7 +189,7 @@ class Updates {
 	/**
 	 * Removes all mailto and tel links from the database.
 	 *
-	 * @since {next}
+	 * @since 1.0.5
 	 *
 	 * @return void
 	 */

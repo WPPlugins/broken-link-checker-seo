@@ -62,7 +62,8 @@ trait Vue {
 				'editScreen'    => admin_url( 'edit.php' ),
 				'publicPath'    => aioseoBrokenLinkChecker()->core->assets->normalizeAssetsHost( plugin_dir_url( AIOSEO_BROKEN_LINK_CHECKER_FILE ) ),
 				'assetsPath'    => aioseoBrokenLinkChecker()->core->assets->getAssetsPath(),
-				'marketingSite' => $this->getMarketingSiteUrl()
+				'marketingSite' => $this->getMarketingSiteUrl(),
+				'connect'       => admin_url( 'index.php?page=broken-link-checker-connect' )
 			],
 			'user'                => [
 				'capabilities'   => aioseoBrokenLinkChecker()->access->getAllCapabilities(),
@@ -85,7 +86,7 @@ trait Vue {
 				$this->addAboutData();
 				break;
 			case 'links':
-				$this->addLinksReportData();
+				$this->addBrokenLinksReportData();
 				break;
 			case 'seo-settings':
 				$this->addSeoSettingsData();
@@ -134,11 +135,12 @@ trait Vue {
 	/**
 	 * Adds the data for the Broken Links Report screen.
 	 *
-	 * @since 1.0.0
+	 * @since   1.0.0
+	 * @version 1.1.0 Renamed to make it more specific.
 	 *
 	 * @return void
 	 */
-	private function addLinksReportData() {
+	private function addBrokenLinksReportData() {
 		$limit = aioseoBrokenLinkChecker()->vueSettings->tablePagination['brokenLinks'];
 
 		$this->vueData += [
@@ -146,7 +148,7 @@ trait Vue {
 			'postStatuses' => $this->getPublicPostStatuses(),
 		];
 
-		$this->vueData['links'] = $this->getLinksData( $limit );
+		$this->vueData['linkStatuses'] = $this->getLinkStatusesData( $limit );
 	}
 
 	/**
@@ -158,29 +160,41 @@ trait Vue {
 	 * @param  int    $offset     The offset.
 	 * @param  string $searchTerm The search term.
 	 * @param  string $filter     The active filter.
+	 * @param  string $orderBy    The order by.
+	 * @param  string $orderDir   The order direction.
 	 * @return array              The data.
 	 */
-	public function getLinksData( $limit = 20, $offset = 0, $searchTerm = '', $filter = 'all' ) {
-		$whereClause = $this->getLinksReportWhereClause( $searchTerm );
+	public function getLinkStatusesData( $limit = 20, $offset = 0, $searchTerm = '', $filter = '', $orderBy = '', $orderDir = 'DESC' ) {
+		$whereClause = Models\Link::getLinkWhereClause( $searchTerm );
+
+		$linksScanPercentage      = aioseoBrokenLinkChecker()->main->links->data->getScanPercentage();
+		$linkStatusScanPercentage = aioseoBrokenLinkChecker()->main->linkStatus->data->getScanPercentage();
+		if ( ! $filter ) {
+			if ( 100 === (int) $linksScanPercentage && (int) 100 === $linkStatusScanPercentage ) {
+				$filter = 'broken';
+			} else {
+				$filter = 'all';
+			}
+		}
 
 		$rows      = [];
 		$totalRows = [];
 		switch ( $filter ) {
 			case 'broken':
-				$rows      = Models\Link::rowQuery( 'broken', $limit, $offset, $whereClause );
-				$totalRows = Models\Link::rowCountQuery( 'broken', $whereClause );
+				$rows      = Models\LinkStatus::rowQuery( 'broken', $limit, $offset, $whereClause, $orderBy, $orderDir );
+				$totalRows = Models\LinkStatus::rowCountQuery( 'broken', $whereClause );
 				break;
 			case 'redirects':
-				$rows      = Models\Link::rowQuery( 'redirects', $limit, $offset, $whereClause );
-				$totalRows = Models\Link::rowCountQuery( 'redirects', $whereClause );
+				$rows      = Models\LinkStatus::rowQuery( 'redirects', $limit, $offset, $whereClause, $orderBy, $orderDir );
+				$totalRows = Models\LinkStatus::rowCountQuery( 'redirects', $whereClause );
 				break;
 			case 'dismissed':
-				$rows      = Models\Link::rowQuery( 'dismissed', $limit, $offset, $whereClause );
-				$totalRows = Models\Link::rowCountQuery( 'dismissed', $whereClause );
+				$rows      = Models\LinkStatus::rowQuery( 'dismissed', $limit, $offset, $whereClause, $orderBy, $orderDir );
+				$totalRows = Models\LinkStatus::rowCountQuery( 'dismissed', $whereClause );
 				break;
 			case 'all':
-				$rows      = Models\Link::rowQuery( 'all', $limit, $offset, $whereClause );
-				$totalRows = Models\Link::rowCountQuery( 'all', $whereClause );
+				$rows      = Models\LinkStatus::rowQuery( 'all', $limit, $offset, $whereClause, $orderBy, $orderDir );
+				$totalRows = Models\LinkStatus::rowCountQuery( 'all', $whereClause );
 				break;
 			default:
 				break;
@@ -199,63 +213,29 @@ trait Vue {
 				[
 					'slug'   => 'all',
 					'name'   => __( 'All', 'aioseo-broken-link-checker' ),
-					'count'  => Models\Link::rowCountQuery( 'all', $whereClause ),
+					'count'  => Models\LinkStatus::rowCountQuery( 'all', $whereClause ),
 					'active' => ( ! $filter || 'all' === $filter ) && ! $searchTerm ? true : false
 				],
 				[
 					'slug'   => 'broken',
 					'name'   => __( 'Broken', 'aioseo-broken-link-checker' ),
-					'count'  => Models\Link::rowCountQuery( 'broken', $whereClause ),
+					'count'  => Models\LinkStatus::rowCountQuery( 'broken', $whereClause ),
 					'active' => 'broken' === $filter ? true : false
 				],
 				[
 					'slug'   => 'redirects',
 					'name'   => __( 'Redirects', 'aioseo-broken-link-checker' ),
-					'count'  => Models\Link::rowCountQuery( 'redirects', $whereClause ),
+					'count'  => Models\LinkStatus::rowCountQuery( 'redirects', $whereClause ),
 					'active' => 'redirects' === $filter ? true : false
 				],
 				[
 					'slug'   => 'dismissed',
 					'name'   => __( 'Dismissed', 'aioseo-broken-link-checker' ),
-					'count'  => Models\Link::rowCountQuery( 'dismissed', $whereClause ),
+					'count'  => Models\LinkStatus::rowCountQuery( 'dismissed', $whereClause ),
 					'active' => 'dismissed' === $filter ? true : false
 				]
 			]
 		];
-	}
-
-	/**
-	 * Get a WHERE clause for the Links Report search term.
-	 *
-	 * @since 1.0.0
-	 *
-	 * @param  string $searchTerm The search term.
-	 * @return string             The search where clause.
-	 */
-	private function getLinksReportWhereClause( $searchTerm ) {
-		if ( ! $searchTerm || 'null' === $searchTerm ) {
-			return '';
-		}
-
-		$searchTerm = esc_sql( $searchTerm );
-		if ( ! $searchTerm ) {
-			return '';
-		}
-
-		$where = '';
-		if ( intval( $searchTerm ) ) {
-			$where .= '
-				p.ID = ' . (int) $searchTerm . ' OR
-			';
-		}
-		$where .= "
-			al.url LIKE '%" . $searchTerm . "%' OR
-			al.anchor LIKE '%" . $searchTerm . "%' OR
-			p.post_title LIKE '%" . $searchTerm . "%' OR
-			p.post_name LIKE '%" . $searchTerm . "%'
-		";
-
-		return "( $where )";
 	}
 
 	/**

@@ -18,9 +18,18 @@ class Filesystem {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @var WP_Filesystem
+	 * @var \WP_Filesystem_Base
 	 */
 	public $fs = null;
+
+	/**
+	 * Core class instance.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @var Core
+	 */
+	public $core = null;
 
 	/**
 	 * Class constructor.

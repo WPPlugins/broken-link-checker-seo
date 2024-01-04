@@ -5,7 +5,7 @@
  * Description: Monitor and test all internal and external links on your site for broken links. By AIOSEO, the original SEO plugin for WordPress.
  * Author:      All in One SEO Team
  * Author URI:  https://aioseo.com
- * Version:     1.0.5
+ * Version:     1.1.0
  * Text Domain: aioseo-broken-link-checker
  * Domain Path: languages
  *
@@ -46,8 +46,8 @@ if ( aioseo_blc_is_plugin_disabled() ) {
 
 require_once dirname( __FILE__ ) . '/app/init/notices.php';
 
-// We require PHP 5.4+ for the whole plugin to work.
-if ( version_compare( PHP_VERSION, '5.4', '<' ) ) {
+// We require PHP 7.0 or higher for the whole plugin to work.
+if ( version_compare( PHP_VERSION, '7.0', '<' ) ) {
 	add_action( 'admin_notices', 'aioseo_broken_link_checker_php_notice' );
 
 	// Do not process the plugin code further.

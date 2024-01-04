@@ -19,8 +19,8 @@ class Notifications {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param  string $slug The slug of the reminder.
-	 * @return @return \WP_REST_Response The response.
+	 * @param  string            $slug The slug of the reminder.
+	 * @return \WP_REST_Response       The response.
 	 */
 	public static function reminder( $slug ) {
 		aioseoBrokenLinkChecker()->notifications->remindMeLater( $slug );
