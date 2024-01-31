@@ -258,6 +258,11 @@ class Link extends Model {
 			$query->whereRaw( $whereClause );
 		}
 
+		$excludedDomains = aioseoBrokenLinkChecker()->helpers->getExcludedDomains();
+		if ( ! empty( $excludedDomains ) ) {
+			$query->whereNotIn( 'al.hostname', $excludedDomains );
+		}
+
 		return $query;
 	}
 

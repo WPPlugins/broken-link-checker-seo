@@ -300,4 +300,21 @@ class Helpers {
 
 		return $esc ? esc_url( $url ) : $url;
 	}
+
+	/**
+	 * Returns the excluded domains.
+	 *
+	 * @since 1.1.1
+	 *
+	 * @return array The excluded domains.
+	 */
+	public function getExcludedDomains() {
+		if ( ! aioseoBrokenLinkChecker()->options->advanced->enable ) {
+			return [];
+		}
+
+		$pattern = '/([\.?!][\r\n\s]+|\r|\n|\s{2,})/u';
+
+		return array_map( 'trim', preg_split( $pattern, aioseoBrokenLinkChecker()->options->advanced->excludeDomains, -1, PREG_SPLIT_NO_EMPTY ) );
+	}
 }

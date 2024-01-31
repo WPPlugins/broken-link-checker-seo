@@ -19,7 +19,7 @@ $generated_i18n_strings = [
 	_n( '%1$d second', '%1$d seconds', 0, 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:72
-	// Translators: 1 - The name of one of our partner plugins.
+	// Translators: 1 - A plugin name (e.g. "MonsterInsights", "Broken Link Checker", etc.).
 	__( '%1$s has an intuitive setup wizard to guide you through the setup process.', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/standalone/setup-wizard/views/Welcome.vue:39
@@ -31,7 +31,7 @@ $generated_i18n_strings = [
 	__( '%1$s is brought to you by %2$s, the same team that’s behind the largest WordPress resource site, WPBeginner, the most popular lead-generation software, OptinMonster, the best WordPress analytics plugin, MonsterInsights and many more.', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:56
-	// Translators: 1 - The name of one of our partner plugins.
+	// Translators: 1 - A plugin name (e.g. "MonsterInsights", "Broken Link Checker", etc.).
 	__( '%1$s is the perfect WordPress SEO plugin for YOU. Here’s why over 3,000,000+ smart business owners, marketers, and web developers love %2$s plugin for WordPress, and you will too!', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/pages/about/views/AboutUs.vue:382
@@ -45,17 +45,19 @@ $generated_i18n_strings = [
 
 	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:51
 	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:62
-	// Translators: 1 - The addon or plugin name.
-	// Translators: [DUPLICATE] 1 - The name of one of our partner plugins.
+	// Translators: 1 - A plugin name (e.g. "MonsterInsights", "Broken Link Checker", etc.).
 	__( 'Activate %1$s', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/pages/about/views/AboutUs.vue:88
 	__( 'Activated', 'aioseo-broken-link-checker' ),
 
+	// Reference: /src/vue/pages/links/views/Settings.vue:58
+	__( 'Add any domains you want to exclude from being checked, one per line. Do not include the scheme or "www" part of the domain (e.g. enter "aioseo.com" instead of "https://aioseo.com" or "www.aioseo.com").', 'aioseo-broken-link-checker' ),
+
 	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:81
 	__( 'Advanced SEO Modules', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/Settings.vue:45
+	// Reference: /src/vue/pages/links/views/Settings.vue:47
 	__( 'Advanced Settings', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/components/license/Index.vue:133
@@ -115,7 +117,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/links/views/partials/broken-links/LinkStatusTable.vue:67
 	__( 'Check', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/Settings.vue:73
+	// Reference: /src/vue/pages/links/views/Settings.vue:77
 	// Translators: 1 - The plugin name ("Broken Link Checker").
 	__( 'Check this if you would like to remove ALL %1$s data upon plugin deletion. All data will be unrecoverable.', 'aioseo-broken-link-checker' ),
 
@@ -177,7 +179,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/links/views/partials/broken-links/LinkStatusTable.vue:69
 	__( 'Dismiss', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/Settings.vue:50
+	// Reference: /src/vue/pages/links/views/Settings.vue:52
 	__( 'Don\'t update the modified date for a page/post when a link is updated.', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/pages/about/views/AboutUs.vue:251
@@ -207,7 +209,10 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/links/views/partials/broken-links/columns/InfoColumn.vue:44
 	__( 'Error', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/Settings.vue:65
+	// Reference: /src/vue/pages/links/views/Settings.vue:57
+	__( 'Exclude Domains', 'aioseo-broken-link-checker' ),
+
+	// Reference: /src/vue/pages/links/views/Settings.vue:56
 	__( 'Exclude Posts', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/pages/links/views/partials/broken-links/columns/InfoColumn.vue:40
@@ -222,7 +227,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/about/views/AboutUs.vue:191
 	__( 'Future proof your WordPress customizations with the most popular code snippet management plugin for WordPress. Trusted by over 1,500,000+ websites for easily adding code to WordPress right from the admin area.', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/Settings.vue:44
+	// Reference: /src/vue/pages/links/views/Settings.vue:46
 	__( 'General Settings', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/composables/SetupWizard.js:9
@@ -251,10 +256,10 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/plugins/constants.js:15
 	__( 'Include', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/Settings.vue:59
+	// Reference: /src/vue/pages/links/views/Settings.vue:64
 	__( 'Include All Post Statuses', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/Settings.vue:53
+	// Reference: /src/vue/pages/links/views/Settings.vue:55
 	__( 'Include All Post Types', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/pages/about/views/AboutUs.vue:82
@@ -291,7 +296,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/links/views/partials/settings/LicenseKey.vue:16
 	__( 'License Key', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/Settings.vue:49
+	// Reference: /src/vue/pages/links/views/Settings.vue:51
 	__( 'Limit Modified Date', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/pages/links/views/partials/broken-links/columns/InfoColumn.vue:39
@@ -303,7 +308,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/links/views/partials/broken-links/columns/InfoColumn.vue:38
 	__( 'Link Text', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/Settings.vue:46
+	// Reference: /src/vue/pages/links/views/Settings.vue:48
 	__( 'Link Tweaks', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/components/core/Header.vue:63
@@ -335,7 +340,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/about/views/AboutUs.vue:90
 	__( 'Not Installed', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/Settings.vue:47
+	// Reference: /src/vue/pages/links/views/Settings.vue:49
 	__( 'Note: These settings only apply to the content of posts; not comments or custom fields.', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/plugins/constants.js:8
@@ -356,14 +361,14 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/about/views/AboutUs.vue:70
 	__( 'Over the years, we found that most other WordPress SEO plugins were bloated, buggy, slow, and very hard to use. So we designed our plugin as an easy and powerful tool.', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/Settings.vue:52
+	// Reference: /src/vue/pages/links/views/Settings.vue:54
 	__( 'Post Statuses', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/pages/links/views/partials/broken-links/LinksTable.vue:36
 	// Reference: /src/vue/pages/links/views/partials/broken-links/columns/InfoColumn.vue:36
 	__( 'Post Title', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/Settings.vue:51
+	// Reference: /src/vue/pages/links/views/Settings.vue:53
 	__( 'Post Types', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/pages/links/views/partials/broken-links/LinkStatusTable.vue:194
@@ -413,11 +418,11 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/links/views/partials/broken-links/columns/InfoColumn.vue:47
 	__( 'seconds', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/Settings.vue:62
+	// Reference: /src/vue/pages/links/views/Settings.vue:67
 	// Translators: 1 - The plugin name ("Broken Link Checker").
 	__( 'Select which Post Statuses you want to enable %1$s for.', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/Settings.vue:56
+	// Reference: /src/vue/pages/links/views/Settings.vue:61
 	// Translators: 1 - The plugin name ("Broken Link Checker").
 	__( 'Select which Post Types you want to enable %1$s for.', 'aioseo-broken-link-checker' ),
 
@@ -431,7 +436,7 @@ $generated_i18n_strings = [
 	__( 'Settings', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:67
-	// Translators: 1 - The name of one of our partner plugins.
+	// Translators: 1 - A plugin name (e.g. "MonsterInsights", "Broken Link Checker", etc.).
 	__( 'Setup %1$s', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/plugins/constants.js:10
@@ -449,7 +454,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/about/views/AboutUs.vue:86
 	__( 'Status:', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/Settings.vue:48
+	// Reference: /src/vue/pages/links/views/Settings.vue:50
 	__( 'Stop search engines from following broken links', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/standalone/setup-wizard/router/paths.js:37
@@ -554,7 +559,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/links/views/partials/broken-links/LinkStatusTable.vue:70
 	__( 'Undismiss', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/Settings.vue:68
+	// Reference: /src/vue/pages/links/views/Settings.vue:72
 	// Translators: 1 - The plugin name ("Broken Link Checker").
 	__( 'Uninstall %1$s', 'aioseo-broken-link-checker' ),
 
@@ -594,10 +599,12 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/links/views/partials/broken-links/columns/InfoColumn.vue:37
 	__( 'URL', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/partials/broken-links/columns/PostsColumn.vue:105
+	// Reference: /src/vue/pages/links/views/partials/broken-links/columns/PostsColumn.vue:107
+	// Translators: 1 - A number of posts.
 	__( 'View %d Posts', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/partials/broken-links/LinksTable.vue:99
+	// Reference: /src/vue/pages/links/views/partials/broken-links/LinksTable.vue:100
+	// Translators: 1 - Total number of posts.
 	__( 'View All %1$s Posts', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/pages/links/views/partials/broken-links/columns/PostsColumn.vue:76

@@ -454,7 +454,7 @@ class License {
 	/**
 	 * Checks if the license is expired and attempts to activate it again.
 	 *
-	 * @since {next}
+	 * @since 1.1.0
 	 *
 	 * @return bool True if an attempt was made to activate the license, false if not.
 	 */

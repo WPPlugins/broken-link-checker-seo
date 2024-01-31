@@ -193,6 +193,7 @@ class LinkStatus extends Model {
 		$includedPostTypes    = aioseoBrokenLinkChecker()->helpers->getIncludedPostTypes();
 		$includedPostStatuses = aioseoBrokenLinkChecker()->helpers->getIncludedPostStatuses();
 		$excludedPostIds      = aioseoBrokenLinkChecker()->helpers->getExcludedPostIds();
+		$excludedDomains      = aioseoBrokenLinkChecker()->helpers->getExcludedDomains();
 
 		$query = aioseoBrokenLinkChecker()->core->db->start( 'aioseo_blc_link_status as als' )
 			->join( 'aioseo_blc_links as al', 'als.id = al.blc_link_status_id' )
@@ -213,6 +214,10 @@ class LinkStatus extends Model {
 
 		if ( ! empty( $excludedPostIds ) ) {
 			$query->whereNotIn( 'p.ID', $excludedPostIds );
+		}
+
+		if ( ! empty( $excludedDomains ) ) {
+			$query->whereNotIn( 'al.hostname', $excludedDomains );
 		}
 
 		if ( ! empty( $filter ) ) {

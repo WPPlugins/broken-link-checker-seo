@@ -1,10 +1,10 @@
 === Broken Link Checker by AIOSEO – Easily Fix/Monitor Internal and External links ===
 Contributors: aioseo, smub, benjaminprojas
 Tags: broken links, internal link, external link, links, test links, check links, bad links, seo
-Tested up to: 6.4.2
+Tested up to: 6.4.3
 Requires at least: 5.0
 Requires PHP: 5.6
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.txt
 
@@ -85,6 +85,12 @@ Visit <a href="http://www.wpbeginner.com/" rel="friend" title="WPBeginner">WPBeg
 
 
 == Changelog ==
+
+**New in Version 1.1.1**
+
+* New: You can now exclude specific domains from being checked through the settings.
+* Fixed: Limit Modified Date setting sometimes not working because WordPress Core was overriding it.
+* Fixed: PHP notice when indexing links due to missing URL scheme.
 
 **New in Version 1.1.0**
 

@@ -54,7 +54,8 @@ class Data {
 		$query = aioseoBrokenLinkChecker()->core->db->start( 'aioseo_blc_link_status as als' )
 			->join( 'aioseo_blc_links al', 'al.blc_link_status_id = als.id' )
 			->join( 'posts as p', 'p.ID = al.post_id' )
-			->where( 'als.dismissed', 0 );
+			->where( 'als.dismissed', 0 )
+			->groupBy( 'als.id' );
 
 		if ( $ignoreStaleResults ) {
 			$query->where( 'als.last_scan_date', null );
@@ -63,6 +64,11 @@ class Data {
 				als.last_scan_date IS NULL
 				OR als.last_scan_date < '$time'
 			)" );
+		}
+
+		$excludedDomains = aioseoBrokenLinkChecker()->helpers->getExcludedDomains();
+		if ( ! empty( $excludedDomains ) ) {
+			$query->whereNotIn( 'al.hostname', $excludedDomains );
 		}
 
 		if ( aioseoBrokenLinkChecker()->license->isFree() ) {
@@ -90,7 +96,6 @@ class Data {
 
 		$linksToScan = $query->select( 'als.id, als.url' )
 			->limit( $linksPerScan )
-			->groupBy( 'als.id' )
 			->run()
 			->result();
 
@@ -108,8 +113,13 @@ class Data {
 		$query = aioseoBrokenLinkChecker()->core->db->start( 'aioseo_blc_link_status as als' )
 			->select( 'als.id' )
 			->join( 'aioseo_blc_links al', 'al.blc_link_status_id = als.id' )
-			->join( 'posts as p', 'p.ID = al.post_id' )
-			->where( 'als.dismissed', 0 );
+			->where( 'als.dismissed', 0 )
+			->groupBy( 'als.id' );
+
+		$excludedDomains = aioseoBrokenLinkChecker()->helpers->getExcludedDomains();
+		if ( ! empty( $excludedDomains ) ) {
+			$query->whereNotIn( 'al.hostname', $excludedDomains );
+		}
 
 		if ( aioseoBrokenLinkChecker()->license->isFree() ) {
 			$query->where( 'al.external', 0 );

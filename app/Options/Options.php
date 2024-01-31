@@ -32,17 +32,18 @@ class Options {
 			]
 		],
 		'advanced' => [
-			'enable'       => [ 'type' => 'boolean', 'default' => false ],
-			'postTypes'    => [
+			'enable'         => [ 'type' => 'boolean', 'default' => false ],
+			'postTypes'      => [
 				'all'      => [ 'type' => 'boolean', 'default' => true ],
 				'included' => [ 'type' => 'array', 'default' => [ 'post', 'page' ] ]
 			],
-			'postStatuses' => [
+			'postStatuses'   => [
 				'all'      => [ 'type' => 'boolean', 'default' => false ],
 				'included' => [ 'type' => 'array', 'default' => [ 'publish', 'draft', 'pending', 'future', 'private' ] ]
 			],
-			'excludePosts' => [ 'type' => 'array', 'default' => [] ],
-			'uninstall'    => [ 'type' => 'boolean', 'default' => false ]
+			'excludePosts'   => [ 'type' => 'array', 'default' => [] ],
+			'excludeDomains' => [ 'type' => 'html', 'default' => [] ],
+			'uninstall'      => [ 'type' => 'boolean', 'default' => false ]
 		]
 		// phpcs:enable WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound
 	];
@@ -100,13 +101,13 @@ class Options {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param  array $options An array of options to sanitize, then save.
+	 * @param  array $newOptions An array of options to sanitize, then save.
 	 * @return void
 	 */
-	public function sanitizeAndSave( $options ) {
+	public function sanitizeAndSave( $newOptions ) {
 		$this->init();
 
-		if ( ! is_array( $options ) ) {
+		if ( ! is_array( $newOptions ) ) {
 			return;
 		}
 
@@ -115,7 +116,7 @@ class Options {
 		$cachedOptions = aioseoBrokenLinkChecker()->core->optionsCache->getOptions( $this->optionsName );
 		$dbOptions     = aioseoBrokenLinkChecker()->helpers->arrayReplaceRecursive(
 			$cachedOptions,
-			$this->addValueToValuesArray( $cachedOptions, $options, [], true )
+			$this->addValueToValuesArray( $cachedOptions, $newOptions, [], true )
 		);
 
 		// Now, we must also intersect both arrays to delete any individual keys that were unset.
@@ -123,9 +124,13 @@ class Options {
 		// it will keys that aren't present in the replacement array unaffected in the target array.
 		$dbOptions = aioseoBrokenLinkChecker()->helpers->arrayIntersectRecursive(
 			$dbOptions,
-			$this->addValueToValuesArray( $cachedOptions, $options, [], true ),
+			$this->addValueToValuesArray( $cachedOptions, $newOptions, [], true ),
 			'value'
 		);
+
+		if ( isset( $newOptions['advanced']['excludeDomains'] ) ) {
+			$dbOptions['advanced']['excludeDomains'] = preg_replace( '/\h/', "\n", $newOptions['advanced']['excludeDomains'] );
+		}
 
 		// Update the cache state.
 		aioseoBrokenLinkChecker()->core->optionsCache->setOptions( $this->optionsName, $dbOptions );

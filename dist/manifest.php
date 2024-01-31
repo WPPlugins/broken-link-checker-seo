@@ -126,11 +126,11 @@ $manifestJson = '{
       "_dynamic-import-helper.2b0a28d1.js"
     ]
   },
-  "_Card.9bde231a.js": {
+  "_Card.d3e9ce23.js": {
     "css": [
       "css/Card.cb7c431d.css"
     ],
-    "file": "js/Card.9bde231a.js",
+    "file": "js/Card.d3e9ce23.js",
     "imports": [
       "_dynamic-import-helper.2b0a28d1.js",
       "_QuestionMark.06e259d2.js",
@@ -163,8 +163,8 @@ $manifestJson = '{
       "_dynamic-import-helper.2b0a28d1.js"
     ]
   },
-  "_Exclamation.08553d18.js": {
-    "file": "js/Exclamation.08553d18.js",
+  "_Exclamation.a6cf5d85.js": {
+    "file": "js/Exclamation.a6cf5d85.js",
     "imports": [
       "_debounce.ab1b262e.js",
       "_dynamic-import-helper.2b0a28d1.js"
@@ -186,6 +186,29 @@ $manifestJson = '{
       "_Logo.d594dad2.js"
     ]
   },
+  "_Index.0b1435de.js": {
+    "assets": [
+      "images/dannie-detective.f19b97eb.png"
+    ],
+    "css": [
+      "css/Index.e50848b0.css",
+      "css/main.d56e189c.css"
+    ],
+    "file": "js/Index.0b1435de.js",
+    "imports": [
+      "_dynamic-import-helper.2b0a28d1.js",
+      "_Button.002af414.js",
+      "_Close.134ef9e5.js",
+      "_Close.ec932db1.js",
+      "_Logo.d594dad2.js",
+      "_index.ee436b82.js",
+      "_debounce.ab1b262e.js",
+      "_Caret.83245ce0.js",
+      "_Slide.3fb98f20.js",
+      "_Exclamation.a6cf5d85.js",
+      "_Check.aa7b394d.js"
+    ]
+  },
   "_Index.2f6810d5.js": {
     "css": [
       "css/Index.bcb3348e.css"
@@ -199,40 +222,17 @@ $manifestJson = '{
       "_Button.002af414.js"
     ]
   },
-  "_Index.edce3fba.js": {
-    "assets": [
-      "images/dannie-detective.f19b97eb.png"
-    ],
-    "css": [
-      "css/Index.e50848b0.css",
-      "css/main.d56e189c.css"
-    ],
-    "file": "js/Index.edce3fba.js",
-    "imports": [
-      "_dynamic-import-helper.2b0a28d1.js",
-      "_Button.002af414.js",
-      "_Close.134ef9e5.js",
-      "_Close.ec932db1.js",
-      "_Logo.d594dad2.js",
-      "_index.8c3c0d3f.js",
-      "_debounce.ab1b262e.js",
-      "_Caret.83245ce0.js",
-      "_Slide.3fb98f20.js",
-      "_Exclamation.08553d18.js",
-      "_Check.aa7b394d.js"
-    ]
-  },
   "_LicenseUpgrade.01ad9fff.js": {
     "file": "js/LicenseUpgrade.01ad9fff.js",
     "imports": [
       "_dynamic-import-helper.2b0a28d1.js"
     ]
   },
-  "_LinksTable.219bc0b3.js": {
+  "_LinksTable.929e2237.js": {
     "css": [
       "css/LinksTable.75f3a827.css"
     ],
-    "file": "js/LinksTable.219bc0b3.js",
+    "file": "js/LinksTable.929e2237.js",
     "imports": [
       "_datetime.6852b28d.js",
       "_dynamic-import-helper.2b0a28d1.js",
@@ -303,8 +303,8 @@ $manifestJson = '{
   "_helpers.45a739d8.js": {
     "file": "js/helpers.45a739d8.js"
   },
-  "_index.8c3c0d3f.js": {
-    "file": "js/index.8c3c0d3f.js",
+  "_index.ee436b82.js": {
+    "file": "js/index.ee436b82.js",
     "imports": [
       "_dynamic-import-helper.2b0a28d1.js",
       "_debounce.ab1b262e.js"
@@ -335,7 +335,7 @@ $manifestJson = '{
       "src/vue/pages/about/views/AboutUs.vue",
       "src/vue/pages/about/views/Main.vue"
     ],
-    "file": "about-bae623a6.js",
+    "file": "about-7dfecbcd.js",
     "imports": [
       "_dynamic-import-helper.2b0a28d1.js"
     ],
@@ -390,10 +390,10 @@ $manifestJson = '{
     "css": [
       "css/main.d56e189c.css"
     ],
-    "file": "js/Main.974a4ab6.js",
+    "file": "js/Main.dad3169c.js",
     "imports": [
       "src/vue/pages/about/views/AboutUs.vue",
-      "_Index.edce3fba.js",
+      "_Index.0b1435de.js",
       "_dynamic-import-helper.2b0a28d1.js",
       "_helpers.45a739d8.js",
       "_Button.002af414.js",
@@ -402,11 +402,11 @@ $manifestJson = '{
       "_Close.134ef9e5.js",
       "_Close.ec932db1.js",
       "_Logo.d594dad2.js",
-      "_index.8c3c0d3f.js",
+      "_index.ee436b82.js",
       "_debounce.ab1b262e.js",
       "_Caret.83245ce0.js",
       "_Slide.3fb98f20.js",
-      "_Exclamation.08553d18.js",
+      "_Exclamation.a6cf5d85.js",
       "_Check.aa7b394d.js"
     ],
     "isDynamicEntry": true,
@@ -419,7 +419,7 @@ $manifestJson = '{
       "src/vue/pages/links/views/Main.vue",
       "src/vue/pages/links/views/Settings.vue"
     ],
-    "file": "links-b62ef1a3.js",
+    "file": "links-d86b8fed.js",
     "imports": [
       "_dynamic-import-helper.2b0a28d1.js"
     ],
@@ -427,14 +427,14 @@ $manifestJson = '{
     "src": "src/vue/pages/links/main.js"
   },
   "src/vue/pages/links/views/BrokenLinks.css": {
-    "file": "css/BrokenLinks.92bc5195.css",
+    "file": "css/BrokenLinks.3ece8ca9.css",
     "src": "src/vue/pages/links/views/BrokenLinks.css"
   },
   "src/vue/pages/links/views/BrokenLinks.vue": {
     "css": [
-      "css/BrokenLinks.92bc5195.css"
+      "css/BrokenLinks.3ece8ca9.css"
     ],
-    "file": "js/BrokenLinks.833973a8.js",
+    "file": "js/BrokenLinks.424591bb.js",
     "imports": [
       "_dynamic-import-helper.2b0a28d1.js",
       "_datetime.6852b28d.js",
@@ -442,9 +442,9 @@ $manifestJson = '{
       "_Row.3c6d9521.js",
       "_Check.aa7b394d.js",
       "_debounce.ab1b262e.js",
-      "_Exclamation.08553d18.js",
+      "_Exclamation.a6cf5d85.js",
       "_LicenseUpgrade.01ad9fff.js",
-      "_LinksTable.219bc0b3.js",
+      "_LinksTable.929e2237.js",
       "_QuestionMark.06e259d2.js",
       "_Close.ec932db1.js",
       "_Close.134ef9e5.js",
@@ -461,10 +461,10 @@ $manifestJson = '{
     "css": [
       "css/LinkStatusDetail.cd6c741a.css"
     ],
-    "file": "js/LinkStatusDetail.62aa1090.js",
+    "file": "js/LinkStatusDetail.9dd12139.js",
     "imports": [
       "_dynamic-import-helper.2b0a28d1.js",
-      "_LinksTable.219bc0b3.js",
+      "_LinksTable.929e2237.js",
       "_datetime.6852b28d.js",
       "_Close.ec932db1.js",
       "_Button.002af414.js",
@@ -481,10 +481,10 @@ $manifestJson = '{
     "css": [
       "css/main.d56e189c.css"
     ],
-    "file": "js/Main.aafb46ce.js",
+    "file": "js/Main.4379f00a.js",
     "imports": [
       "src/vue/pages/links/views/BrokenLinks.vue",
-      "_Index.edce3fba.js",
+      "_Index.0b1435de.js",
       "src/vue/pages/links/views/LinkStatusDetail.vue",
       "src/vue/pages/links/views/Settings.vue",
       "_dynamic-import-helper.2b0a28d1.js",
@@ -494,16 +494,16 @@ $manifestJson = '{
       "_Row.3c6d9521.js",
       "_Check.aa7b394d.js",
       "_debounce.ab1b262e.js",
-      "_Exclamation.08553d18.js",
+      "_Exclamation.a6cf5d85.js",
       "_LicenseUpgrade.01ad9fff.js",
-      "_LinksTable.219bc0b3.js",
+      "_LinksTable.929e2237.js",
       "_Close.134ef9e5.js",
       "_QuestionMark.06e259d2.js",
       "_Slide.3fb98f20.js",
       "_Logo.d594dad2.js",
-      "_index.8c3c0d3f.js",
+      "_index.ee436b82.js",
       "_Caret.83245ce0.js",
-      "_Card.9bde231a.js",
+      "_Card.d3e9ce23.js",
       "_External.3576f53a.js",
       "_Index.2f6810d5.js",
       "_SetupWizard.e6b5d7d0.js"
@@ -512,23 +512,23 @@ $manifestJson = '{
     "src": "src/vue/pages/links/views/Main.vue"
   },
   "src/vue/pages/links/views/Settings.css": {
-    "file": "css/Settings.aa64271a.css",
+    "file": "css/Settings.8a9dd5b5.css",
     "src": "src/vue/pages/links/views/Settings.css"
   },
   "src/vue/pages/links/views/Settings.vue": {
     "css": [
-      "css/Settings.aa64271a.css"
+      "css/Settings.8a9dd5b5.css"
     ],
-    "file": "js/Settings.54172744.js",
+    "file": "js/Settings.12e68eac.js",
     "imports": [
       "_dynamic-import-helper.2b0a28d1.js",
-      "_Card.9bde231a.js",
+      "_Card.d3e9ce23.js",
       "_Button.002af414.js",
       "_debounce.ab1b262e.js",
       "_Caret.83245ce0.js",
       "_Close.ec932db1.js",
       "_External.3576f53a.js",
-      "_index.8c3c0d3f.js",
+      "_index.ee436b82.js",
       "_datetime.6852b28d.js",
       "_Row.3c6d9521.js",
       "_QuestionMark.06e259d2.js",
@@ -545,7 +545,7 @@ $manifestJson = '{
       "src/vue/pages/seo-settings/views/Main.vue",
       "src/vue/pages/seo-settings/views/SeoSettings.vue"
     ],
-    "file": "seo-settings-550e187f.js",
+    "file": "seo-settings-cfffc07f.js",
     "imports": [
       "_dynamic-import-helper.2b0a28d1.js"
     ],
@@ -556,23 +556,23 @@ $manifestJson = '{
     "css": [
       "css/main.d56e189c.css"
     ],
-    "file": "js/Main.a49e3823.js",
+    "file": "js/Main.ba63a2c5.js",
     "imports": [
-      "_Index.edce3fba.js",
+      "_Index.0b1435de.js",
       "src/vue/pages/seo-settings/views/SeoSettings.vue",
       "_dynamic-import-helper.2b0a28d1.js",
       "_Button.002af414.js",
       "_Close.134ef9e5.js",
       "_Close.ec932db1.js",
       "_Logo.d594dad2.js",
-      "_index.8c3c0d3f.js",
+      "_index.ee436b82.js",
       "_debounce.ab1b262e.js",
       "_Caret.83245ce0.js",
       "_Slide.3fb98f20.js",
-      "_Exclamation.08553d18.js",
+      "_Exclamation.a6cf5d85.js",
       "_Check.aa7b394d.js",
       "_helpers.45a739d8.js",
-      "_Card.9bde231a.js",
+      "_Card.d3e9ce23.js",
       "_QuestionMark.06e259d2.js",
       "_External.3576f53a.js"
     ],
@@ -590,12 +590,12 @@ $manifestJson = '{
     "css": [
       "css/SeoSettings.48dafbdd.css"
     ],
-    "file": "js/SeoSettings.a0924a13.js",
+    "file": "js/SeoSettings.8e1cdc70.js",
     "imports": [
       "_dynamic-import-helper.2b0a28d1.js",
       "_helpers.45a739d8.js",
       "_Button.002af414.js",
-      "_Card.9bde231a.js",
+      "_Card.d3e9ce23.js",
       "_Check.aa7b394d.js",
       "_External.3576f53a.js",
       "_QuestionMark.06e259d2.js",

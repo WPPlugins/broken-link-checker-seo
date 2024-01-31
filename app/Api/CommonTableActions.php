@@ -146,18 +146,23 @@ abstract class CommonTableActions {
 			return false;
 		}
 
+		// Reset modified date when the post is updated if the option is enabled.
 		$limitModifiedDate = aioseoBrokenLinkChecker()->options->general->linkTweaks->limitModifiedDate;
-		$date              = $limitModifiedDate ? $post->post_modified : date( 'Y-m-d H:i:s' );
-		$gmDate            = $limitModifiedDate ? $post->post_modified_gmt : gmdate( 'Y-m-d H:i:s' );
+		if ( $limitModifiedDate ) {
+			add_filter( 'wp_insert_post_data', function ( $data ) use ( $post ) {
+				$data['post_modified']     = $post->post_modified;
+				$data['post_modified_gmt'] = $post->post_modified_gmt;
+
+				return $data;
+			}, 99999, 1 );
+		}
 
 		aioseoBrokenLinkChecker()->main->links->postsToRescan[] = $link->post_id;
 
 		// Now, update the post with the modified post content.
 		$error = wp_update_post( [
-			'ID'                 => $link->post_id,
-			'post_content'       => $postContent,
-			'post_modified'      => $date,
-			'post_modified_date' => $gmDate
+			'ID'           => $link->post_id,
+			'post_content' => $postContent,
 		], true );
 
 		if ( 0 === $error || is_a( $error, 'WP_Error' ) ) {

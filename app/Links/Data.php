@@ -182,30 +182,25 @@ class Data {
 				continue;
 			}
 
-			$this->setParsedUrl( $matches[4][ $k ] );
-			if ( empty( $this->parsedUrl ) ) {
+			$parsedUrl = $this->parseUrl( $matches[4][ $k ] );
+			if ( empty( $parsedUrl['host'] ) ) {
 				continue;
 			}
 
 			if (
-				! empty( $this->parsedUrl['path'] ) &&
-				preg_match( '/\.(.*?)$/i', ! empty( $this->parsedUrl['path'] ), $extension ) &&
+				! empty( $parsedUrl['path'] ) &&
+				preg_match( '/\.(.*?)$/i', ! empty( $parsedUrl['path'] ), $extension ) &&
 				! empty( $extension[1] ) &&
 				in_array( $extension[1], $this->ignoredExtensions, true )
 			) {
 				continue;
 			}
 
-			$url = $this->parsedUrl['scheme'] . '://' . $this->parsedUrl['host'];
-			if ( ! empty( $this->parsedUrl['path'] ) ) {
-				$url .= $this->parsedUrl['path'];
-			}
-
 			// NOTE: We need to check this here before we strip off the "www" part.
 			// Otherwise we will not be able to detect internal links on sites running on "www".
-			$isInternal = $this->parsedUrl['host'] === $this->getHostname();
+			$isInternal = $parsedUrl['host'] === $this->getHostname();
 
-			$hostname = aioseoBrokenLinkChecker()->helpers->pregReplace( '/www\./i', '', $this->parsedUrl['host'] );
+			$hostname = aioseoBrokenLinkChecker()->helpers->pregReplace( '/www\./i', '', $parsedUrl['host'] );
 			$anchor   = wp_strip_all_tags( $matches[6][ $k ] );
 			// Remove trailing URL tags. The regex isn't sufficient for this.
 			$phrase = wp_strip_all_tags( $matches[0][ $k ] );
@@ -226,6 +221,9 @@ class Data {
 
 			$paragraph     = aioseoBrokenLinkChecker()->main->paragraph->get( $postId, $postContent, $phrase );
 			$paragraphHtml = aioseoBrokenLinkChecker()->main->paragraph->getHtml( $anchor, $paragraph, $postContent );
+
+			// Reformat the URL to get rid of params and fragments.
+			$url = $this->geturlWithoutParamsAndFragment( $parsedUrl );
 
 			$linkData = [
 				'post_id'            => (int) $postId,
@@ -291,25 +289,50 @@ class Data {
 	}
 
 	/**
-	 * Sets the parsed URL.
+	 * Returns the parsed URL.
 	 *
 	 * @since 1.0.0
+	 * @since 1.1.1 Renamed method.
 	 *
-	 * @param  string $url The URL to parse.
-	 * @return void
+	 * @param  string $url The URL.
+	 * @return array       The parsed URL.
 	 */
-	private function setParsedUrl( $url ) {
+	private function parseUrl( $url ) {
 		$parsedUrl = wp_parse_url( $url );
 		if ( empty( $parsedUrl ) ) {
-			return;
+			return [];
 		}
 
 		// If the URL is relative, add the hostname of the site.
 		if ( empty( $parsedUrl['host'] ) ) {
-			$parsedUrl['host'] = $this->getHostname();
+			$parsedUrl['host']   = $this->getHostname();
+			$parsedUrl['scheme'] = wp_parse_url( get_site_url(), PHP_URL_SCHEME );
 		}
 
-		$this->parsedUrl = $parsedUrl;
+		return $parsedUrl;
+	}
+
+	/**
+	 * Returns the URL without params and fragments.
+	 *
+	 * @since 1.1.1
+	 *
+	 * @param  array  $parsedUrl The parsed URL.
+	 * @return string            The URL without params and fragments.
+	 */
+	private function geturlWithoutParamsAndFragment( $parsedUrl ) {
+		$url = '';
+		if ( ! empty( $parsedUrl['scheme'] ) ) {
+			$url .= $parsedUrl['scheme'] . '://';
+		}
+
+		$url .= $parsedUrl['host'];
+
+		if ( ! empty( $parsedUrl['path'] ) ) {
+			$url .= $parsedUrl['path'];
+		}
+
+		return $url;
 	}
 
 	/**

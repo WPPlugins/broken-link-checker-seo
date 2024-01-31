@@ -296,12 +296,16 @@ trait Wp {
 	 * @return array List of plugins with active status.
 	 */
 	public function getPluginData() {
+		static $pluginData = [];
+		if ( ! empty( $pluginData ) ) {
+			return $pluginData;
+		}
+
 		$pluginUpgrader   = new Utils\PluginUpgraderSilentAjax();
 		$installedPlugins = array_keys( get_plugins() );
 
-		$plugins = [];
 		foreach ( $pluginUpgrader->pluginSlugs as $key => $slug ) {
-			$plugins[ $key ] = [
+			$pluginData[ $key ] = [
 				'basename'    => $slug,
 				'installed'   => in_array( $slug, $installedPlugins, true ),
 				'activated'   => is_plugin_active( $slug ),
@@ -313,7 +317,7 @@ trait Wp {
 			];
 		}
 
-		return $plugins;
+		return $pluginData;
 	}
 
 	/**
