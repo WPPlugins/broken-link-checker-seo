@@ -42,7 +42,7 @@ class Options {
 				'included' => [ 'type' => 'array', 'default' => [ 'publish', 'draft', 'pending', 'future', 'private' ] ]
 			],
 			'excludePosts'   => [ 'type' => 'array', 'default' => [] ],
-			'excludeDomains' => [ 'type' => 'html', 'default' => [] ],
+			'excludeDomains' => [ 'type' => 'html', 'default' => '' ],
 			'uninstall'      => [ 'type' => 'boolean', 'default' => false ]
 		]
 		// phpcs:enable WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound

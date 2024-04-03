@@ -313,8 +313,13 @@ class Helpers {
 			return [];
 		}
 
+		$excludedDomains = aioseoBrokenLinkChecker()->options->advanced->excludeDomains;
+		if ( ! is_string( $excludedDomains ) ) {
+			return [];
+		}
+
 		$pattern = '/([\.?!][\r\n\s]+|\r|\n|\s{2,})/u';
 
-		return array_map( 'trim', preg_split( $pattern, aioseoBrokenLinkChecker()->options->advanced->excludeDomains, -1, PREG_SPLIT_NO_EMPTY ) );
+		return array_map( 'trim', preg_split( $pattern, $excludedDomains, -1, PREG_SPLIT_NO_EMPTY ) );
 	}
 }
