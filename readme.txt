@@ -2,9 +2,9 @@
 Contributors: aioseo, smub, benjaminprojas
 Tags: broken links, internal link, external link, check links, seo
 Tested up to: 6.8
-Requires at least: 5.3
+Requires at least: 5.7
 Requires PHP: 5.6
-Stable tag: 1.2.5
+Stable tag: 1.2.6
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.txt
 
@@ -20,7 +20,7 @@ Unlike other broken link checker plugins, **AIOSEO's Broken Link Checker is offe
 
 By using Broken Link Checker as a SaaS, you can rest assured that your website's performance won't be negatively affected, and that you'll have access to the most up-to-date version of the service at all times. Additionally, it's incredibly user-friendly and provides actionable recommendations for fixing broken links, making it an essential tool for maintaining the health and functionality of your website.
 
-When you install this plugin, you’ll have the opportunity to register for a free account that includes scanning up to 200 internal links. Those 200 link credits will renew every month for free, and you’ll only be upgraded if you scan more than 200 links during the month. Or, if you already have an AIOSEO Broken Link Checker subscription, you can simply connect this plugin to it.
+When you install this plugin, you’ll have the opportunity to register for a free account that includes scanning up to 250 internal links. Those 250 link credits will renew every month for free, and you’ll only be upgraded if you scan more than 250 links during the month. Or, if you already have an <a href="https://aioseo.com/pricing-broken-link-checker/" target="_blank">AIOSEO Broken Link Checker subscription</a>, you can simply connect this plugin to it.
 
 === Link Monitoring ===
 
@@ -85,6 +85,17 @@ Visit <a href="http://www.wpbeginner.com/" rel="friend" title="WPBeginner">WPBeg
 
 
 == Changelog ==
+
+**New in Version 1.2.6**
+
+* New: Added Link Distribution dashboard widget to the WordPress admin dashboard.
+* New: Added reminder emails to inform users when Broken Link Checker is not connected.
+* Updated: All BLC plans, including free, now support external links.
+* Updated: The free BLC plan now includes 50 more links for free, for a total of 250.
+* Updated: Added warning messages when indexed link count is larger than plan link quota or link quota is (almost) depleted.
+* Updated: Added hook to filter URLs when they are indexed to add compatibility with WP Offload Media.
+* Updated: Hardened REST API routes and added permission checks to improve security.
+* Fixed: Link scan sometimes getting stuck if AIOSEO is not installed due to missing function.
 
 **New in Version 1.2.5**
 
@@ -151,6 +162,6 @@ Visit <a href="http://www.wpbeginner.com/" rel="friend" title="WPBeginner">WPBeg
 
 == Upgrade Notice ==
 
-= 1.2.4 =
+= 1.2.6 =
 
 This update adds major improvements and bug fixes.

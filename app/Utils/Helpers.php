@@ -20,6 +20,7 @@ class Helpers {
 	use TraitHelpers\DateTime;
 	use TraitHelpers\Strings;
 	use TraitHelpers\ThirdParty;
+	use TraitHelpers\Url;
 	use TraitHelpers\Vue;
 	use TraitHelpers\Wp;
 	use TraitHelpers\WpContext;

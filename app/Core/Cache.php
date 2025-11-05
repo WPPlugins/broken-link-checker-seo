@@ -197,9 +197,6 @@ class Cache {
 	 * @return void
 	 */
 	public function clear() {
-		// Bust the tableExists and columnExists cache.
-		aioseoBrokenLinkChecker()->internalOptions->database->installedTables = '';
-
 		if ( $this->prefix ) {
 			$this->clearPrefix( '' );
 

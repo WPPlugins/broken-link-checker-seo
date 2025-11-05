@@ -71,11 +71,15 @@ if ( ! function_exists( 'aioseo_blc_php_notice' ) ) {
 
 if ( ! function_exists( 'aioseo_blc_php_notice_deprecated' ) ) {
 	/**
-	 * Display the notice after deactivation.
+	 * Displays a notice to users about deprecated PHP versions.
 	 *
 	 * @since 1.0.0
 	 */
 	function aioseo_blc_php_notice_deprecated() {
+		if ( ! current_user_can( 'administrator' ) ) {
+			return;
+		}
+
 		$medium = 'plugin';
 		?>
 		<div class="notice notice-error">
@@ -167,11 +171,12 @@ if ( ! function_exists( 'aioseo_blc_wordpress_notice' ) ) {
 				echo wp_kses(
 					sprintf(
 						// phpcs:ignore Generic.Files.LineLength.MaxExceeded
-						// Translators: 1 - Opening HTML bold tag, 2 - Closing HTML bold tag, 3 - The short plugin name ("AIOSEO"), 4 - The current year, 5 - Opening HTML link tag, 6 - Closing HTML link tag.
-						__( '%1$sNote:%2$s %3$s will be discontinuing support for WordPress versions older than version 5.3 by the end of %4$s. %5$sRead more for additional information.%6$s', 'aioseo-broken-link-checker' ), // phpcs:ignore Generic.Files.LineLength.MaxExceeded
+						// Translators: 1 - Opening HTML bold tag, 2 - Closing HTML bold tag, 3 - The short plugin name ("AIOSEO"), 4 - The WordPress version, 5 - The current year, 6 - Opening HTML link tag, 7 - Closing HTML link tag.
+						__( '%1$sNote:%2$s %3$s will be discontinuing support for WordPress versions older than version %4$s by the end of %5$s. %6$sRead more for additional information.%7$s', 'aioseo-broken-link-checker' ), // phpcs:ignore Generic.Files.LineLength.MaxExceeded
 						'<strong>',
 						'</strong>',
 						'AIOSEO',
+						'6.0',
 						date( 'Y' ),
 						'<a href="https://aioseo.com/docs/update-wordpress/?utm_source=WordPress&utm_medium=' . $medium . '&utm_campaign=outdated-wordpress-notice" target="_blank" rel="noopener noreferrer">', // phpcs:ignore Generic.Files.LineLength.MaxExceeded
 						'</a>'

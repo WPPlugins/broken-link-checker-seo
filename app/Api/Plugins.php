@@ -26,6 +26,13 @@ class Plugins {
 		$network = ! empty( $body['network'] ) ? $body['network'] : false;
 		$error   = esc_html__( 'Installation failed. Please check permissions and try again.', 'aioseo-broken-link-checker' );
 
+		if ( ! current_user_can( 'install_plugins' ) ) {
+			return new \WP_REST_Response( [
+				'success' => false,
+				'message' => $error
+			], 403 );
+		}
+
 		if ( ! is_array( $plugins ) ) {
 			return new \WP_REST_Response( [
 				'success' => false,
@@ -80,6 +87,13 @@ class Plugins {
 		$plugins = ! empty( $body['plugins'] ) ? $body['plugins'] : [];
 		$network = ! empty( $body['network'] ) ? $body['network'] : false;
 		$error   = esc_html__( 'Deactivation failed. Please check permissions and try again.', 'aioseo-broken-link-checker' );
+
+		if ( ! current_user_can( 'deactivate_plugins' ) ) {
+			return new \WP_REST_Response( [
+				'success' => false,
+				'message' => $error
+			], 403 );
+		}
 
 		if ( ! is_array( $plugins ) ) {
 			return new \WP_REST_Response( [

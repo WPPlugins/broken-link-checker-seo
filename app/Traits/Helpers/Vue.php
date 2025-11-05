@@ -63,13 +63,10 @@ trait Vue {
 				'publicPath'    => aioseoBrokenLinkChecker()->core->assets->normalizeAssetsHost( plugin_dir_url( AIOSEO_BROKEN_LINK_CHECKER_FILE ) ),
 				'assetsPath'    => aioseoBrokenLinkChecker()->core->assets->getAssetsPath(),
 				'marketingSite' => $this->getMarketingSiteUrl(),
-				'connect'       => admin_url( 'index.php?page=broken-link-checker-connect' )
-			],
-			'user'                => [
-				'capabilities'   => aioseoBrokenLinkChecker()->access->getAllCapabilities(),
-				'data'           => wp_get_current_user(),
-				'locale'         => function_exists( 'get_user_locale' ) ? get_user_locale() : get_locale(),
-				'unfilteredHtml' => current_user_can( 'unfiltered_html' )
+				'connect'       => admin_url( 'index.php?page=broken-link-checker-connect' ),
+				'blc'           => [
+					'links' => admin_url( 'admin.php?page=broken-link-checker' )
+				]
 			],
 			'isDev'               => $this->isDev(),
 			'isSsl'               => is_ssl(),
@@ -81,9 +78,20 @@ trait Vue {
 			'translations'        => $this->getJedLocaleData( 'aioseo-broken-link-checker' )
 		];
 
+		// Don't expose all user data.
+		$userData = wp_get_current_user();
+		$this->vueData['user'] = [
+			'capabilities' => $userData->allcaps,
+			'roles'        => $userData->roles,
+			'locale'       => function_exists( 'get_user_locale' ) ? get_user_locale() : get_locale()
+		];
+
 		switch ( $currentPage ) {
 			case 'about':
 				$this->addAboutData();
+				break;
+			case 'dashboard':
+				$this->addDashboardData();
 				break;
 			case 'highlighter':
 				$this->addHighlighterData();
@@ -101,6 +109,8 @@ trait Vue {
 				break;
 		}
 
+		$this->cleanSensitiveData();
+
 		return $this->vueData;
 	}
 
@@ -113,6 +123,17 @@ trait Vue {
 	 */
 	private function addAboutData() {
 		$this->vueData['plugins'] = $this->getPluginData();
+	}
+
+	/**
+	 * Adds the data for the Dashboard widget.
+	 *
+	 * @since 1.2.6
+	 *
+	 * @return void
+	 */
+	private function addDashboardData() {
+		$this->vueData['linkStatusOverview'] = $this->getLinkStatusDistribution();
 	}
 
 	/**
@@ -174,7 +195,8 @@ trait Vue {
 					'links'        => aioseoBrokenLinkChecker()->main->links->data->getScanPercentage(),
 					'linkStatuses' => aioseoBrokenLinkChecker()->main->linkStatus->data->getScanPercentage()
 				]
-			]
+			],
+			'totalLinks'   => aioseoBrokenLinkChecker()->main->linkStatus->data->getTotalLinks()
 		];
 	}
 
@@ -197,6 +219,10 @@ trait Vue {
 		$rows      = [];
 		$totalRows = [];
 		switch ( $filter ) {
+			case 'good':
+				$rows      = Models\LinkStatus::rowQuery( 'good', $limit, $offset, $whereClause, $orderBy, $orderDir );
+				$totalRows = Models\LinkStatus::rowCountQuery( 'good', $whereClause );
+				break;
 			case 'broken':
 				$rows      = Models\LinkStatus::rowQuery( 'broken', $limit, $offset, $whereClause, $orderBy, $orderDir );
 				$totalRows = Models\LinkStatus::rowCountQuery( 'broken', $whereClause );
@@ -250,8 +276,14 @@ trait Vue {
 					'active' => 'redirects' === $filter ? true : false
 				],
 				[
+					'slug'   => 'good',
+					'name'   => __( 'Good', 'aioseo-broken-link-checker' ),
+					'count'  => Models\LinkStatus::rowCountQuery( 'good', $whereClause ),
+					'active' => 'good' === $filter ? true : false
+				],
+				[
 					'slug'   => 'not-checked',
-					'name'   => __( 'Not Checked Yet', 'aioseo-broken-link-checker' ),
+					'name'   => __( 'Pending', 'aioseo-broken-link-checker' ),
 					'count'  => Models\LinkStatus::rowCountQuery( 'not-checked', $whereClause ),
 					'active' => 'not-checked' === $filter ? true : false
 				],
@@ -311,5 +343,53 @@ trait Vue {
 		}
 
 		return 'https://aioseo.com/';
+	}
+
+	/**
+	 * Returns the link status distribution data.
+	 *
+	 * @since 1.2.6
+	 *
+	 * @return array The link status distribution.
+	 */
+	private function getLinkStatusDistribution() {
+		$distribution = aioseoBrokenLinkChecker()->core->cache->get( 'link_status_distribution' );
+		if ( ! empty( $distribution ) ) {
+			return $distribution;
+		}
+
+		// Get counts for each link status type.
+		$good      = Models\LinkStatus::rowCountQuery( 'good' );
+		$broken    = Models\LinkStatus::rowCountQuery( 'broken' );
+		$redirects = Models\LinkStatus::rowCountQuery( 'redirects' );
+
+		$distribution = [
+			'total'     => $good + $broken + $redirects,
+			'good'      => $good,
+			'broken'    => $broken,
+			'redirects' => $redirects
+		];
+
+		aioseoBrokenLinkChecker()->core->cache->update( 'link_status_distribution', $distribution );
+
+		return $distribution;
+	}
+
+	/**
+	 * Clean sensitive data.
+	 *
+	 * @since 1.2.6
+	 *
+	 * @return void
+	 */
+	private function cleanSensitiveData() {
+		// If the user is an admin, don't hide the following data.
+		if ( aioseoBrokenLinkChecker()->access->isAdmin() ) {
+			return;
+		}
+
+		if ( ! empty( $this->vueData['internalOptions']['internal']['license']['licenseKey'] ) ) {
+			$this->vueData['internalOptions']['internal']['license']['licenseKey'] = '*****************';
+		}
 	}
 }

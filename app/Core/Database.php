@@ -299,111 +299,102 @@ class Database {
 	}
 
 	/**
-	 * Gets all AIO installed tables.
-	 *
-	 * @since 1.0.0
-	 *
-	 * @return array An array of custom AIO tables.
-	 */
-	public function getInstalledTables() {
-		$results = $this->db->get_results( 'SHOW TABLES', 'ARRAY_N' );
-
-		return ! empty( $results ) ? wp_list_pluck( $results, 0 ) : [];
-	}
-
-	/**
 	 * Gets all columns from a table.
 	 *
-	 * @since 1.0.0
+	 * @since   1.0.0
+	 * @version 1.2.6 Refactored logic.
 	 *
 	 * @param  string $table The name of the table to lookup columns for.
-	 * @return array         An array of custom AIO tables.
+	 * @return array         An array of custom AIOSEO tables.
 	 */
 	public function getColumns( $table ) {
-		$installedTables = json_decode( aioseoBrokenLinkChecker()->internalOptions->database->installedTables, true );
-		$table           = $this->prefix . $table;
-		if ( isset( $installedTables[ $table ] ) ) {
-			if ( empty( $installedTables[ $table ] ) ) {
-				$installedTables[ $table ] = $this->db->get_col( 'SHOW COLUMNS FROM `' . $table . '`' );
-				aioseoBrokenLinkChecker()->internalOptions->database->installedTables = wp_json_encode( $installedTables );
-			}
-
-			return $installedTables[ $table ];
+		// Ensure the table name has the DB prefix.
+		if ( 0 !== strpos( $table, $this->prefix ) ) {
+			$table = $this->prefix . $table;
 		}
 
-		return [];
+		// If the table is not an AIOSEO one, get it from the DB.
+		if ( 0 !== strpos( $table, $this->prefix . 'aioseo_' ) ) {
+			return $this->db->get_col( 'SHOW COLUMNS FROM `' . $table . '`' );
+		}
+
+		$schema = $this->getAioseoTablesWithColumns();
+
+		return $schema[ $table ];
 	}
 
 	/**
 	 * Checks if a table exists.
 	 *
-	 * @since 1.0.0
+	 * @since   1.0.0
+	 * @version 1.2.6 Refactored logic.
 	 *
-	 * @param  string  $table The name of the table.
-	 * @return boolean        Whether or not the table exists.
+	 * @param  string $table The name of the table.
+	 * @return bool          Whether or not the table exists.
 	 */
 	public function tableExists( $table ) {
-		$table           = $this->prefix . $table;
-		$installedTables = json_decode( aioseoBrokenLinkChecker()->internalOptions->database->installedTables, true ) ?: [];
-		if ( isset( $installedTables[ $table ] ) ) {
-			return true;
+		// Ensure the table name has the DB prefix.
+		if ( 0 !== strpos( $table, $this->prefix ) ) {
+			$table = $this->prefix . $table;
 		}
 
-		$results = $this->db->get_results( "SHOW TABLES LIKE '" . $table . "'" );
-		if ( ! empty( $results ) ) {
-			$installedTables[ $table ] = [];
-			aioseoBrokenLinkChecker()->internalOptions->database->installedTables = wp_json_encode( $installedTables );
+		$tables = $this->getAioseoTablesWithColumns();
 
-			return true;
-		}
-
-		return false;
+		return isset( $tables[ $table ] );
 	}
 
 	/**
 	 * Checks if a column exists on a given table.
 	 *
-	 * @since 1.0.0
+	 * @since   1.0.0
+	 * @version 1.2.6 Refactored logic.
 	 *
-	 * @param  string   $table  The name of the table.
-	 * @param  string   $column The name of the column.
-	 * @return boolean          Whether or not the column exists.
+	 * @param  string $table  The name of the table.
+	 * @param  string $column The name of the column.
+	 * @return bool           Whether or not the column exists.
 	 */
 	public function columnExists( $table, $column ) {
-		if ( ! $this->tableExists( $table ) ) {
-			return false;
+		// Ensure the table name has the DB prefix.
+		if ( 0 !== strpos( $table, $this->prefix ) ) {
+			$table = $this->prefix . $table;
 		}
 
-		$columns = $this->getColumns( $table );
+		$tables = $this->getAioseoTablesWithColumns();
 
-		if ( ! in_array( $column, $columns, true ) ) {
-			return false;
-		}
-
-		return true;
+		return isset( $tables[ $table ] ) && in_array( $column, $tables[ $table ], true );
 	}
 
 	/**
-	 * Gets the size of a table in bytes.
+	 * Get all AIOSEO tables with their columns.
 	 *
-	 * @since 1.0.0
+	 * @since 1.2.6
 	 *
-	 * @param  string  $table The table to check.
-	 * @return integer        The size of the table in bytes.
+	 * @return array List of AIOSEO tables with their columns.
 	 */
-	public function getTableSize( $table ) {
-		$this->db->query( 'ANALYZE TABLE ' . $this->prefix . $table );
-		$results = $this->db->get_results( '
-			SELECT
-				TABLE_NAME AS `table`,
-				ROUND(SUM(DATA_LENGTH + INDEX_LENGTH)) AS `size`
-			FROM information_schema.TABLES
-			WHERE TABLE_SCHEMA = "' . $this->db->dbname . '"
-			AND TABLE_NAME = "' . $this->prefix . $table . '"
-			ORDER BY (DATA_LENGTH + INDEX_LENGTH) DESC;
-		' );
+	public function getAioseoTablesWithColumns() {
+		$tables = aioseoBrokenLinkChecker()->core->cache->get( 'db_schema' );
+		if ( ! empty( $tables ) ) {
+			return $tables;
+		}
 
-		return empty( $results ) ? 0 : $results[0]->size;
+		$schema = $this->db->get_results(
+			'SELECT TABLE_NAME, COLUMN_NAME
+			FROM INFORMATION_SCHEMA.COLUMNS
+			WHERE TABLE_SCHEMA = DATABASE();'
+		);
+
+		$tables = [];
+		foreach ( $schema as $row ) {
+			if ( ! isset( $tables[ $row->TABLE_NAME ] ) ) {
+				$tables[ $row->TABLE_NAME ] = [];
+			}
+
+			$tables[ $row->TABLE_NAME ][] = $row->COLUMN_NAME;
+		}
+
+		aioseoBrokenLinkChecker()->core->cache->update( 'db_schema', $tables, DAY_IN_SECONDS );
+
+		return $tables;
 	}
 
 	/**
@@ -1605,5 +1596,42 @@ class Database {
 	 */
 	public function noConflict() {
 		return clone $this;
+	}
+
+	/**
+	 * Acquires a database lock with the given name.
+	 *
+	 * @since 1.2.5
+	 *
+	 * @param  string  $lockName The name of the lock to acquire.
+	 * @param  integer $timeout  The timeout in seconds. Default is 0 which means it will return immediately if the lock cannot be acquired.
+	 * @return boolean           Whether the lock was acquired.
+	 */
+	public function acquireLock( $lockName, $timeout = 0 ) {
+		$lockResult = $this->db->get_var( $this->db->prepare( 'SELECT GET_LOCK(%s, %d)', $lockName, $timeout ) );
+		$acquired   = '1' === $lockResult;
+
+		if ( $acquired ) {
+			// Register a shutdown function to always release the lock even if a fatal error occurs.
+			register_shutdown_function( function () use ( $lockName ) {
+				$this->releaseLock( $lockName );
+			} );
+		}
+
+		return $acquired;
+	}
+
+	/**
+	 * Releases a database lock with the given name.
+	 *
+	 * @since 1.2.5
+	 *
+	 * @param  string  $lockName The name of the lock to release.
+	 * @return boolean           Whether the lock was released.
+	 */
+	public function releaseLock( $lockName ) {
+		$releaseResult = $this->db->query( $this->db->prepare( 'SELECT RELEASE_LOCK(%s)', $lockName ) );
+
+		return false !== $releaseResult;
 	}
 }

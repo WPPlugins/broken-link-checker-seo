@@ -23,13 +23,14 @@ class PreUpdates {
 		}
 
 		$lastActiveVersion = aioseoBrokenLinkChecker()->internalOptions->internal->lastActiveVersion;
-		if ( aioseoBrokenLinkChecker()->version !== $lastActiveVersion ) {
-			// Bust the table/columns cache so that we can start the update migrations with a fresh slate.
-			aioseoBrokenLinkChecker()->internalOptions->database->installedTables = '';
-		}
-
 		if ( version_compare( $lastActiveVersion, '1.0.0', '<' ) ) {
 			$this->createCacheTable();
+		}
+
+		// This should be executed AFTER the cache table is created.
+		if ( aioseoBrokenLinkChecker()->version !== $lastActiveVersion ) {
+			// Bust the table/columns cache so that we can start the update migrations with a fresh slate.
+			aioseoBrokenLinkChecker()->core->cache->delete( 'db_schema' );
 		}
 	}
 
@@ -51,7 +52,10 @@ class PreUpdates {
 			$charsetCollate .= " COLLATE {$db->collate}";
 		}
 
-		if ( ! aioseoBrokenLinkChecker()->core->db->tableExists( 'aioseo_blc_cache' ) ) {
+		// Check if the cache table exists with SQL. We don't want to use our own helper method here because
+		// it relies on the cache table being created.
+		$result = $db->get_var( "SHOW TABLES LIKE '{$db->prefix}aioseo_blc_cache'" );
+		if ( empty( $result ) ) {
 			$tableName = $db->prefix . 'aioseo_blc_cache';
 
 			aioseoBrokenLinkChecker()->core->db->execute(

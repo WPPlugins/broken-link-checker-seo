@@ -266,6 +266,11 @@ class LinkStatus extends Model {
 
 		if ( ! empty( $filter ) ) {
 			switch ( $filter ) {
+				case 'good':
+					$query->where( 'als.broken', false );
+					$query->where( 'als.redirect_count', 0 );
+					$query->where( 'als.dismissed', false );
+					break;
 				case 'broken':
 					$query->where( 'als.broken', true );
 					$query->where( 'als.dismissed', false );
@@ -288,5 +293,23 @@ class LinkStatus extends Model {
 		}
 
 		return $query;
+	}
+
+	/**
+	 * Apply filter before saving.
+	 *
+	 * @since 1.2.6
+	 *
+	 * @return void
+	 */
+	public function save() {
+		$fields = $this->transform( $this->filter( (array) get_object_vars( $this ) ) );
+
+		$fields['url']      = apply_filters( 'aioseo_blc_link_url_before_save', $fields['url'] );
+		$fields['url_hash'] = sha1( $fields['url'] );
+
+		$this->applyKeys( $this->transform( $this->filter( $fields ) ) );
+
+		parent::save();
 	}
 }

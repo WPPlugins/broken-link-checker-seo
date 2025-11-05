@@ -306,8 +306,8 @@ namespace AIOSEO\BrokenLinkChecker {
 		private function preLoad() {
 			$this->core            = new Core\Core();
 			$this->internalOptions = new Options\InternalOptions();
+			$this->helpers         = new Utils\Helpers(); // Needs to load before preUpdates.
 			$this->preUpdates      = new Main\PreUpdates();
-			$this->helpers         = new Utils\Helpers();
 			$this->options         = new Options\Options();
 		}
 

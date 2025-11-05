@@ -37,6 +37,18 @@ class Updates {
 	 */
 	public function runUpdates() {
 		$lastActiveVersion = aioseoBrokenLinkChecker()->internalOptions->internal->lastActiveVersion;
+		// Don't run updates if the last active version is the same as the current version.
+		if ( aioseoBrokenLinkChecker()->version === $lastActiveVersion ) {
+			return;
+		}
+
+		// Try to acquire the lock.
+		if ( ! aioseoBrokenLinkChecker()->core->db->acquireLock( 'aioseo_blc_run_updates_lock', 0 ) ) {
+			// If we couldn't acquire the lock, exit early without doing anything.
+			// This means another process is already running updates.
+			return;
+		}
+
 		if ( version_compare( $lastActiveVersion, '1.0.0', '<' ) ) {
 			$this->addInitialTables();
 
@@ -46,6 +58,10 @@ class Updates {
 		if ( version_compare( $lastActiveVersion, '1.2.0', '<' ) ) {
 			$this->dropInvalidMediaLinks();
 			$this->dropLinksWithInvalidHash();
+		}
+
+		if ( version_compare( $lastActiveVersion, '1.2.6', '<' ) ) {
+			aioseoBrokenLinkChecker()->access->addCapabilities();
 		}
 	}
 
@@ -64,7 +80,7 @@ class Updates {
 		aioseoBrokenLinkChecker()->internalOptions->internal->lastActiveVersion = aioseoBrokenLinkChecker()->version;
 
 		aioseoBrokenLinkChecker()->core->db->bustCache();
-		aioseoBrokenLinkChecker()->internalOptions->database->installedTables = '';
+		aioseoBrokenLinkChecker()->core->cache->delete( 'db_schema' );
 	}
 
 	/**

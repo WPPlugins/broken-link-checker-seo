@@ -61,6 +61,24 @@ class Admin {
 	private $pages = [];
 
 	/**
+	 * Dashboard class instance.
+	 *
+	 * @since 1.2.6
+	 *
+	 * @var Dashboard
+	 */
+	public $dashboard;
+
+	/**
+	 * Emails class instance.
+	 *
+	 * @since 1.2.6
+	 *
+	 * @var Emails\Emails
+	 */
+	public $emails;
+
+	/**
 	 * Class constructor.
 	 *
 	 * @since 1.0.0
@@ -70,7 +88,11 @@ class Admin {
 			return;
 		}
 
+		$this->emails    = new Emails\Emails();
+		$this->dashboard = new Dashboard();
+
 		add_action( 'admin_menu', [ $this, 'registerMenu' ] );
+		add_action( 'admin_menu', [ $this, 'addUpgradeMenuLink' ], 999 );
 		add_action( 'admin_menu', [ $this, 'hideScheduledActionsMenu' ], 999 );
 		add_filter( 'language_attributes', [ $this, 'addDirAttribute' ], 3000 );
 
@@ -141,6 +163,57 @@ class Admin {
 	}
 
 	/**
+	 * Renders the connect success page.
+	 *
+	 * @since 1.2.6
+	 *
+	 * @return void
+	 */
+	public function renderConnectSuccessPage() {
+		?>
+		<!DOCTYPE html>
+		<html>
+		<head>
+			<meta charset="utf-8">
+			<title><?php esc_html_e( 'Connection Successful', 'aioseo-broken-link-checker' ); ?></title>
+		</head>
+		<body>
+			<div class="message">
+				<p>
+					<?php esc_html_e( 'You have successfully connected with Broken Link Checker!', 'aioseo-broken-link-checker' ); ?>
+				</p>
+				<p>
+					<?php
+					printf(
+						// Translators: 1 - Opening HTML link tag, 2 - Closing HTML link tag.
+						esc_html__(
+							'This page should automatically close in a few seconds. If your account is still not connected, please %1$scontact our support team%2$s.',
+							'aioseo-broken-link-checker'
+						),
+						'<a href="' . esc_url( 'https://aioseo.com/contact' ) . '" target="_blank">',
+						'</a>'
+					);
+					?>
+				</p>
+			</div>
+		</body>
+		</html>
+		<?php
+	}
+
+	/**
+	 * Hides admin notices on the connect success page.
+	 *
+	 * @since 1.2.6
+	 *
+	 * @return void
+	 */
+	public function hideAdminNoticesOnConnectPage() {
+		remove_all_actions( 'admin_notices' );
+		remove_all_actions( 'all_admin_notices' );
+	}
+
+	/**
 	 * Registers our menu pages.
 	 *
 	 * @since 1.0.0
@@ -148,18 +221,21 @@ class Admin {
 	 * @return void
 	 */
 	public function registerMenuPages() {
-		$hook = add_submenu_page(
-			$this->pageSlug,
-			__( 'SEO Settings', 'aioseo-broken-link-checker' ),
-			__( 'SEO Settings', 'aioseo-broken-link-checker' ),
-			'aioseo_blc_about_us_page',
-			$this->pageSlug . '-seo-settings',
-			[ $this, 'renderMenuPage' ]
-		);
+		// Don't show SEO Settings if user cannot activate/install AIOSEO.
+		if ( current_user_can( 'install_plugins' ) ) {
+			$hook = add_submenu_page(
+				$this->pageSlug,
+				__( 'SEO Settings', 'aioseo-broken-link-checker' ),
+				__( 'SEO Settings', 'aioseo-broken-link-checker' ),
+				'aioseo_blc_about_us_page',
+				$this->pageSlug . '-seo-settings',
+				[ $this, 'renderMenuPage' ]
+			);
 
-		$this->pages[] = $this->pageSlug . '-seo-settings';
+			$this->pages[] = $this->pageSlug . '-seo-settings';
 
-		add_action( "load-{$hook}", [ $this, 'redirectSeoSettings' ] );
+			add_action( "load-{$hook}", [ $this, 'redirectSeoSettings' ] );
+		}
 
 		$hook = add_submenu_page(
 			$this->pageSlug,
@@ -173,6 +249,77 @@ class Admin {
 		$this->pages[] = $this->pageSlug . '-about';
 
 		add_action( "load-{$hook}", [ $this, 'checkCurrentPage' ] );
+
+		// Hidden page for connect success (no menu item).
+		$hook = add_submenu_page(
+			'',
+			__( 'Connect Success', 'aioseo-broken-link-checker' ),
+			__( 'Connect Success', 'aioseo-broken-link-checker' ),
+			'aioseo_blc_broken_links_page',
+			$this->pageSlug . '-connect',
+			[ $this, 'renderConnectSuccessPage' ]
+		);
+
+		// Hide admin notices on the connect success page.
+		add_action( "load-{$hook}", [ $this, 'hideAdminNoticesOnConnectPage' ] );
+	}
+
+	/**
+	 * Adds a menu link for connecting or upgrading based on license status.
+	 *
+	 * @since 1.2.6
+	 *
+	 * @return void
+	 */
+	public function addUpgradeMenuLink() {
+		// Don't show anything if user is on a paid plan (connected and not free).
+		if ( aioseoBrokenLinkChecker()->license->isActive() && ! aioseoBrokenLinkChecker()->license->isFree() ) {
+			return;
+		}
+
+		$capability = 'aioseo_blc_broken_links_page';
+		if ( ! current_user_can( $capability ) ) {
+			return;
+		}
+
+		global $submenu;
+
+		// If not connected, show "Connect Now" and link to settings page.
+		if ( ! aioseoBrokenLinkChecker()->license->isActive() ) {
+			$submenu[ $this->pageSlug ][] = [
+				'<span class="aioseo-blc-menu-highlight">' . esc_html__( 'Connect Now', 'aioseo-broken-link-checker' ) . '</span>',
+				$capability,
+				admin_url( 'admin.php?page=' . $this->pageSlug . '#/settings' )
+			];
+
+			return;
+		}
+
+		// If on free plan, show "Upgrade to Pro" and link to pricing page.
+		if ( aioseoBrokenLinkChecker()->license->isFree() ) {
+			$submenu[ $this->pageSlug ][] = [
+				'<span class="aioseo-blc-menu-highlight">' . esc_html__( 'Upgrade to Pro', 'aioseo-broken-link-checker' ) . '</span>',
+				$capability,
+				admin_url( 'admin.php?page=' . $this->pageSlug . '&aioseo-blc-redirect-upgrade=1' )
+			];
+		}
+	}
+
+	/**
+	 * Checks the query args to see if we need to redirect to an external URL.
+	 *
+	 * @since 1.2.6
+	 *
+	 * @return void
+	 */
+	private function checkForRedirects() {
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended, HM.Security.NonceVerification.Recommended
+		if ( isset( $_GET['aioseo-blc-redirect-upgrade'] ) ) {
+			$redirectUrl = aioseoBrokenLinkChecker()->helpers->utmUrl( AIOSEO_BROKEN_LINK_CHECKER_MARKETING_URL . 'pricing-broken-link-checker/', 'admin-menu', 'upgrade' );
+			wp_redirect( $redirectUrl );
+			exit;
+		}
+		// phpcs:enable
 	}
 
 	/**
@@ -183,6 +330,9 @@ class Admin {
 	 * @return void
 	 */
 	public function checkCurrentPage() {
+		// Check if we need to redirect to the pricing page.
+		$this->checkForRedirects();
+
 		global $admin_page_hooks; // phpcs:ignore Squiz.NamingConventions.ValidVariableName
 		$currentScreen = function_exists( 'get_current_screen' ) ? get_current_screen() : false;
 
@@ -272,6 +422,17 @@ class Admin {
 
 		global $submenu;
 		if ( ! isset( $submenu['tools.php'] ) ) {
+			return;
+		}
+
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended, HM.Security.NonceVerification.Recommended
+		// Don't hide it if we're on the Scheduled Actions menu page.
+		$page = isset( $_GET['page'] )
+			? sanitize_text_field( wp_unslash( $_GET['page'] ) )
+			: '';
+		// phpcs:enable
+
+		if ( 'action-scheduler' === $page || aioseoBrokenLinkChecker()->helpers->isDev() ) {
 			return;
 		}
 

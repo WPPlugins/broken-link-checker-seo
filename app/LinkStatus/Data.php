@@ -73,10 +73,6 @@ class Data {
 			$query->whereNotIn( 'al.hostname', $excludedDomains );
 		}
 
-		if ( aioseoBrokenLinkChecker()->license->isFree() ) {
-			$query->where( 'al.external', 0 );
-		}
-
 		if ( ! empty( $includedPostStatuses ) ) {
 			$includedPostStatuses = aioseoBrokenLinkChecker()->helpers->implodeWhereIn( $includedPostStatuses, true );
 			$query->whereRaw( "p.post_status IN ( $includedPostStatuses )" );
@@ -111,7 +107,7 @@ class Data {
 	 *
 	 * @return int The total number of indexed links.
 	 */
-	private function getTotalLinks() {
+	public function getTotalLinks() {
 		$query = aioseoBrokenLinkChecker()->core->db->start( 'aioseo_blc_link_status as als' )
 			->select( 'als.id' )
 			->join( 'aioseo_blc_links al', 'al.blc_link_status_id = als.id' )
@@ -121,10 +117,6 @@ class Data {
 		$excludedDomains = aioseoBrokenLinkChecker()->helpers->getExcludedDomains();
 		if ( ! empty( $excludedDomains ) ) {
 			$query->whereNotIn( 'al.hostname', $excludedDomains );
-		}
-
-		if ( aioseoBrokenLinkChecker()->license->isFree() ) {
-			$query->where( 'al.external', 0 );
 		}
 
 		return $query->count();
