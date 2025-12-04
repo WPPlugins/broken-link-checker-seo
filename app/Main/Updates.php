@@ -63,6 +63,10 @@ class Updates {
 		if ( version_compare( $lastActiveVersion, '1.2.6', '<' ) ) {
 			aioseoBrokenLinkChecker()->access->addCapabilities();
 		}
+
+		if ( version_compare( $lastActiveVersion, '1.2.7', '<' ) ) {
+			$this->changeParagraphColumnType();
+		}
 	}
 
 	/**
@@ -143,8 +147,8 @@ class Updates {
 					`anchor` text NOT NULL,
 					`phrase` text NOT NULL,
 					`phrase_html` text NOT NULL,
-					`paragraph` text NOT NULL,
-					`paragraph_html` text NOT NULL,
+					`paragraph` mediumtext NOT NULL,
+					`paragraph_html` mediumtext NOT NULL,
 					`created` datetime NOT NULL,
 					`updated` datetime NOT NULL,
 					PRIMARY KEY (id),
@@ -247,5 +251,21 @@ class Updates {
 		aioseoBrokenLinkChecker()->core->db->execute(
 			"DELETE FROM {$blcLinkStatus} WHERE url LIKE '%\\%%'"
 		);
+	}
+
+	/**
+	 * Change the paragraph column type to mediumtext.
+	 *
+	 * @since 1.2.7
+	 *
+	 * @return void
+	 */
+	private function changeParagraphColumnType() {
+		if ( aioseoBrokenLinkChecker()->core->db->tableExists( 'aioseo_blc_links' ) ) {
+			$tableName = aioseoBrokenLinkChecker()->core->db->prefix . 'aioseo_blc_links';
+
+			aioseoBrokenLinkChecker()->core->db->execute( "ALTER TABLE $tableName CHANGE paragraph paragraph mediumtext NOT NULL" );
+			aioseoBrokenLinkChecker()->core->db->execute( "ALTER TABLE $tableName CHANGE paragraph_html paragraph_html mediumtext NOT NULL" );
+		}
 	}
 }

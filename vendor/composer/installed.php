@@ -3,7 +3,7 @@
         'name' => 'awesomemotive/aioseo-broken-link-checker',
         'pretty_version' => 'dev-develop',
         'version' => 'dev-develop',
-        'reference' => '6e1ebca4f86b15510cfb71ceec122d05f009614f',
+        'reference' => '8815a08d587776fd9e01c55967c12c4602ad8946',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'awesomemotive/aioseo-broken-link-checker' => array(
             'pretty_version' => 'dev-develop',
             'version' => 'dev-develop',
-            'reference' => '6e1ebca4f86b15510cfb71ceec122d05f009614f',
+            'reference' => '8815a08d587776fd9e01c55967c12c4602ad8946',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

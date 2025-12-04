@@ -78,11 +78,24 @@ trait Vue {
 			'translations'        => $this->getJedLocaleData( 'aioseo-broken-link-checker' )
 		];
 
-		// Don't expose all user data.
-		$userData = wp_get_current_user();
+		// In multisite, super admins may not have explicit roles on subsites.
+		// Ensure they have administrator role and capabilities for proper access.
+		$userData     = wp_get_current_user();
+		$roles        = $userData->roles;
+		$capabilities = $userData->allcaps;
+
+		// If the user is a network admin, and doesn't have a user on the subsite, give him admin role/caps.
+		if ( is_multisite() && is_super_admin() && empty( $roles ) ) {
+			$roles     = [ 'administrator' ];
+			$adminRole = get_role( 'administrator' );
+			if ( is_a( $adminRole, 'WP_Role' ) ) {
+				$capabilities = $adminRole->capabilities;
+			}
+		}
+
 		$this->vueData['user'] = [
-			'capabilities' => $userData->allcaps,
-			'roles'        => $userData->roles,
+			'roles'        => $roles,
+			'capabilities' => $capabilities,
 			'locale'       => function_exists( 'get_user_locale' ) ? get_user_locale() : get_locale()
 		];
 
@@ -186,7 +199,7 @@ trait Vue {
 			'linkStatuses' => $this->getLinkStatusesData( $limit ),
 			'plugins'      => [
 				'isAioseoActive'          => function_exists( 'aioseo' ),
-				'isAioseoRedirectsActive' => function_exists( 'aioseoRedirects' )
+				'isAioseoRedirectsActive' => function_exists( 'aioseo' ) && ! empty( aioseo()->redirects )
 			],
 			'postTypes'    => $this->getPublicPostTypes( false, false, true ),
 			'postStatuses' => $this->getPublicPostStatuses(),

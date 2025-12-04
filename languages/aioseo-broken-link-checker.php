@@ -47,7 +47,7 @@ $generated_i18n_strings = [
 	// Translators: 1 - A plugin name (e.g. "MonsterInsights", "Broken Link Checker", etc.).
 	__( '%1$s is the perfect WordPress SEO plugin for YOU. Here’s why over 3,000,000+ smart business owners, marketers, and web developers love %2$s plugin for WordPress, and you will too!', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/partials/broken-links/RedirectsCtaModal.vue:16
+	// Reference: /src/vue/pages/links/views/partials/broken-links/RedirectsCtaModal.vue:23
 	__( '404 Monitoring', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/pages/about/views/AboutUs.vue:375
@@ -70,14 +70,20 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/links/views/Settings.vue:60
 	__( 'Add any domains you want to exclude from being checked, one per line. Do not include the scheme or "www" part of the domain (e.g. enter "aioseo.com" instead of "https://aioseo.com" or "www.aioseo.com").', 'aioseo-broken-link-checker' ),
 
+	// Reference: /src/vue/pages/links/views/partials/broken-links/RedirectsCtaModal.vue:28
+	__( 'Add New Redirect', 'aioseo-broken-link-checker' ),
+
 	// Reference: /src/vue/pages/links/views/partials/broken-links/LinkStatusTable.vue:152
 	__( 'Add Redirect', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:77
+	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:76
 	__( 'Advanced SEO Modules', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/pages/links/views/Settings.vue:42
 	__( 'Advanced Settings', 'aioseo-broken-link-checker' ),
+
+	// Reference: /src/vue/pages/links/views/partials/broken-links/RedirectsCtaModal.vue:84
+	__( 'All Groups', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/components/license/Index.vue:141
 	// Reference: /src/vue/components/license/Index.vue:156
@@ -89,7 +95,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/links/views/partials/broken-links/columns/PostsColumn.vue:72
 	__( 'Anchor', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:79
+	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:78
 	__( 'And More...', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/components/common/notifications/Review2.vue:45
@@ -116,7 +122,7 @@ $generated_i18n_strings = [
 	// Translators: 1 -An action verb ("delete", "dismiss", "recheck", etc.).
 	__( 'Are you sure you want to %1$s this URL?', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/partials/broken-links/RedirectsCtaModal.vue:14
+	// Reference: /src/vue/pages/links/views/partials/broken-links/RedirectsCtaModal.vue:21
 	__( 'Automatic Redirects', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/pages/links/views/LinkStatusDetail.vue:31
@@ -258,8 +264,11 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/links/views/Settings.vue:58
 	__( 'Exclude Posts', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/partials/broken-links/RedirectsCtaModal.vue:13
+	// Reference: /src/vue/pages/links/views/partials/broken-links/RedirectsCtaModal.vue:20
 	__( 'Fast Server Redirects', 'aioseo-broken-link-checker' ),
+
+	// Reference: /src/vue/pages/links/views/partials/broken-links/RedirectsCtaModal.vue:82
+	__( 'Filter by Group', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/pages/links/views/partials/broken-links/columns/InfoColumn.vue:36
 	__( 'Final URL', 'aioseo-broken-link-checker' ),
@@ -270,7 +279,7 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/standalone/setup-wizard/views/Success.vue:49
 	__( 'Follow on YouTube', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/partials/broken-links/RedirectsCtaModal.vue:17
+	// Reference: /src/vue/pages/links/views/partials/broken-links/RedirectsCtaModal.vue:24
 	__( 'Full Site Redirects', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/pages/about/views/AboutUs.vue:184
@@ -297,6 +306,9 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/standalone/dashboard-widgets/BrokenLinksOverview.vue:66
 	__( 'Good', 'aioseo-broken-link-checker' ),
 
+	// Reference: /src/vue/pages/links/views/partials/broken-links/RedirectsCtaModal.vue:68
+	__( 'Group', 'aioseo-broken-link-checker' ),
+
 	// Reference: /src/vue/standalone/setup-wizard/views/Success.vue:45
 	__( 'Here\'s what to do next:', 'aioseo-broken-link-checker' ),
 
@@ -309,6 +321,9 @@ $generated_i18n_strings = [
 
 	// Reference: /src/vue/pages/links/views/Settings.vue:45
 	__( 'Highlight Broken Links', 'aioseo-broken-link-checker' ),
+
+	// Reference: /src/vue/pages/links/views/partials/broken-links/RedirectsCtaModal.vue:58
+	__( 'Hits', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/pages/links/views/partials/broken-links/columns/InfoColumn.vue:37
 	__( 'HTTP Status Code', 'aioseo-broken-link-checker' ),
@@ -455,16 +470,13 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/links/views/partials/broken-links/columns/InfoColumn.vue:38
 	__( 'Redirect Count', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/partials/broken-links/RedirectsCtaModal.vue:15
+	// Reference: /src/vue/pages/links/views/partials/broken-links/RedirectsCtaModal.vue:22
 	__( 'Redirect Monitoring', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/standalone/dashboard-widgets/BrokenLinksOverview.vue:61
 	__( 'Redirecting', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:76
-	__( 'Redirection Manager', 'aioseo-broken-link-checker' ),
-
-	// Reference: /src/vue/pages/links/views/partials/broken-links/RedirectsCtaModal.vue:19
+	// Reference: /src/vue/pages/links/views/partials/broken-links/RedirectsCtaModal.vue:26
 	__( 'Redirection Manager by AIOSEO is a premium addon that lets you easily create redirects for broken links to avoid confusing search engines & users and prevent losing backlinks.', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/plugins/constants.js:14
@@ -489,6 +501,9 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/links/views/partials/broken-links/LinkStatusTable.vue:154
 	__( 'Scanning for links...', 'aioseo-broken-link-checker' ),
 
+	// Reference: /src/vue/pages/links/views/partials/broken-links/RedirectsCtaModal.vue:29
+	__( 'Search URLs', 'aioseo-broken-link-checker' ),
+
 	// Reference: /src/vue/pages/links/views/partials/broken-links/columns/InfoColumn.vue:43
 	__( 'seconds', 'aioseo-broken-link-checker' ),
 
@@ -500,7 +515,7 @@ $generated_i18n_strings = [
 	// Translators: 1 - The plugin name ("Broken Link Checker").
 	__( 'Select which Post Types you want to enable %1$s for.', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:78
+	// Reference: /src/vue/pages/seo-settings/views/SeoSettings.vue:77
 	__( 'SEO Optimizer', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/pages/seo-settings/router/paths.js:17
@@ -516,11 +531,14 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/plugins/constants.js:8
 	__( 'Show', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/partials/broken-links/RedirectsCtaModal.vue:18
+	// Reference: /src/vue/pages/links/views/partials/broken-links/RedirectsCtaModal.vue:25
 	__( 'Site Aliases', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/composables/SetupWizard.js:6
 	__( 'Skip this Step', 'aioseo-broken-link-checker' ),
+
+	// Reference: /src/vue/pages/links/views/partials/broken-links/RedirectsCtaModal.vue:50
+	__( 'Source URL', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/pages/links/views/partials/broken-links/LinkStatusTable.vue:289
 	__( 'Status', 'aioseo-broken-link-checker' ),
@@ -536,6 +554,9 @@ $generated_i18n_strings = [
 
 	// Reference: /src/vue/standalone/setup-wizard/router/paths.js:35
 	__( 'Success', 'aioseo-broken-link-checker' ),
+
+	// Reference: /src/vue/pages/links/views/partials/broken-links/RedirectsCtaModal.vue:54
+	__( 'Target URL', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/pages/about/views/AboutUs.vue:331
 	__( 'The #1 affiliate management plugin for WordPress. Easily create an affiliate program for your eCommerce store or membership site within minutes and start growing your sales with the power of referral marketing.', 'aioseo-broken-link-checker' ),
@@ -650,6 +671,9 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/about/views/AboutUs.vue:227
 	__( 'Turn your website visitors into brand ambassadors! Easily grow your email list, website traffic, and social media followers with the most powerful giveaways & contests plugin for WordPress.', 'aioseo-broken-link-checker' ),
 
+	// Reference: /src/vue/pages/links/views/partials/broken-links/RedirectsCtaModal.vue:63
+	__( 'Type', 'aioseo-broken-link-checker' ),
+
 	// Reference: /src/vue/pages/links/views/partials/broken-links/LinkStatusTable.vue:210
 	// Reference: /src/vue/pages/links/views/partials/broken-links/LinkStatusTable.vue:215
 	// Reference: /src/vue/pages/links/views/partials/broken-links/LinkStatusTable.vue:220
@@ -680,10 +704,10 @@ $generated_i18n_strings = [
 	// Reference: /src/vue/pages/links/views/partials/broken-links/LinksTable.vue:59
 	__( 'Unlink', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/partials/broken-links/RedirectsCtaModal.vue:12
+	// Reference: /src/vue/pages/links/views/partials/broken-links/RedirectsCtaModal.vue:19
 	__( 'Unlock AIOSEO Redirects on Your Site', 'aioseo-broken-link-checker' ),
 
-	// Reference: /src/vue/pages/links/views/partials/broken-links/RedirectsCtaModal.vue:20
+	// Reference: /src/vue/pages/links/views/partials/broken-links/RedirectsCtaModal.vue:27
 	__( 'Unlock Redirects', 'aioseo-broken-link-checker' ),
 
 	// Reference: /src/vue/pages/links/views/partials/broken-links/EditRow.vue:33
