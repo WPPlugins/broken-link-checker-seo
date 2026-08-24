@@ -1,10 +1,10 @@
 === Broken Link Checker by AIOSEO – Find & Fix Broken Internal, External & Video Links ===
 Contributors: aioseo, smub, benjaminprojas
 Tags: broken link checker, broken links, link checker, dead links, 404
-Tested up to: 7.0
+Tested up to: 7.1
 Requires at least: 5.7
 Requires PHP: 7.2
-Stable tag: 1.3.0
+Stable tag: 1.3.0.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.txt
 
@@ -161,6 +161,10 @@ Yes. You can edit, unlink, or remove a broken link directly from the Broken Link
 Broken Link Checker runs automatic scans on a schedule. Paid subscriptions can monitor more frequently and cover more links.
 
 == Changelog ==
+
+**New in Version 1.3.0.1**
+
+* Fixed: Links scan not finding any links on new installs.
 
 **New in Version 1.3.0**
 
